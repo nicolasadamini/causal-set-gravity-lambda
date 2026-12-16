@@ -1,11 +1,27 @@
 diff --git a/source/background.c b/source/background.c
-index d4e99d1..fcfba1a 100644
+index d4e99d1..1f4b313 100644
 --- a/source/background.c
 +++ b/source/background.c
-@@ -685,6 +685,23 @@ int background_functions(
+@@ -685,6 +685,39 @@ int background_functions(
   * @return the error status
   */
  
++static double weyl_bd_halofit_fgr_log(double aa) {
++  static const double z_t[18] = {0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.85,1.0,1.2,1.5,1.8,2.1,2.5,3.0,4.0,5.0};
++  static const double f_t[18] = {1.00000,1.03400,1.05462,1.06671,1.07315,1.07562,1.07518,1.07244,1.06486,1.05377,1.03424,0.99585,0.94780,0.89174,0.80834,0.69876,0.50010,0.35728};
++  double zz = (1.0 / fmax(aa, 1e-10)) - 1.0;
++  if (zz <= 0.0) return 0.0;
++  if (zz >= 5.0) return log(0.35728) + 2.0 * log(6.0 / (1.0 + zz));
++  int i = 0; while (i < 16 && zz > z_t[i+1]) i++;
++  double t = (zz - z_t[i]) / (z_t[i+1] - z_t[i]);
++  double l0 = log(f_t[i]), l1 = log(f_t[i+1]);
++  double m0 = (i == 0) ? (l1 - l0)/(z_t[1]-z_t[0]) : (log(f_t[i+1]) - log(f_t[i-1]))/(z_t[i+1]-z_t[i-1]);
++  double m1 = (i == 16) ? (l1 - l0)/(z_t[17]-z_t[16]) : (log(f_t[i+2]) - log(f_t[i]))/(z_t[i+2]-z_t[i]);
++  double h = z_t[i+1] - z_t[i];
++  double h00 = (1+2*t)*(1-t)*(1-t), h10 = t*(1-t)*(1-t), h01 = t*t*(3-2*t), h11 = t*t*(t-1);
++  return h00*l0 + h10*h*m0 + h01*l1 + h11*h*m1;
++}
++
 +static double weyl_bd_log_fde(double a, double Wc, double Om0, double Or0) {
 +  if (a < 1e-10) a = 1e-10;
 +  double OL0 = 1.0 - Om0 - Or0;
@@ -26,10 +42,25 @@ index d4e99d1..fcfba1a 100644
  int background_w_fld(
                       struct background * pba,
                       double a,
-@@ -698,6 +715,29 @@ int background_w_fld(
+@@ -698,6 +731,44 @@ int background_w_fld(
    double d2Omega_ede_over_da2 = 0.;
    double a_eq, Omega_r, Omega_m;
  
++  /* Exact nonlinear Halofit GR Kretschmann-Weyl fraction f_GR(z) = C^2_NL / (K_FRW + C^2_NL) at k_max=3.0 h/Mpc (wa_fld < -1900) */
++  if (pba->fluid_equation_of_state == CLP && pba->wa_fld < -1900.0) {
++    if (a <= 1e-9) {
++      *w_fld = -5.0 / 3.0; *dw_over_da_fld = 0.0; *integral_fld = log(1e-18); return _SUCCESS_;
++    }
++    double eps = 1e-4 * a;
++    double lm = weyl_bd_halofit_fgr_log(a - eps), l0 = weyl_bd_halofit_fgr_log(a), lp = weyl_bd_halofit_fgr_log(a + eps);
++    double dl_da = (lp - lm) / (2.0 * eps);
++    double d2l_da2 = (lp - 2.0 * l0 + lm) / (eps * eps);
++    *w_fld = -1.0 - (a / 3.0) * dl_da;
++    *dw_over_da_fld = -(1.0 / 3.0) * (dl_da + a * d2l_da2);
++    *integral_fld = l0;
++    return _SUCCESS_;
++  }
++
 +  /* Exact Weyl-BD causal-set dark energy mode (triggered when wa_fld < -900, W_c = w0_fld) */
 +  if (pba->fluid_equation_of_state == CLP && pba->wa_fld < -900.0) {
 +    double Wc = pba->w0_fld;

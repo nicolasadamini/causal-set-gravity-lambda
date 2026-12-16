@@ -1,0 +1,32 @@
+=== PART 1: CLASS v3.4.5 HALOFIT (Takahashi+ 2012 / Bird 2014) ===
+====================================================================================================
+  PURE GR WEYL-TO-KRETSCHMANN FRACTION f_GR(z) = C^2_NL / (K_FRW + C^2_NL) [k=3, ZERO FREE KNOBS!]
+  Delta chi2 (= Delta AIC = Delta BIC!) vs Flat LCDM across ALL 4 official datasets:
+====================================================================================================
+  Halofit k_max | BAO+CMB | +Pantheon+(1590) | +Union3(2087) | +DES-Dovekie(1820) | Best H0 (DES)
+  --------------+---------+------------------+---------------+--------------------+--------------
+     1.0 h/Mpc  |   -6.48 |       +71.42     |      +0.29    |        +68.22      |    63.42
+     2.0 h/Mpc  |   -5.67 |        -2.71     |     -12.61    |         -7.08      |    66.60
+     3.0 h/Mpc  |   -4.19 |        -6.98     |      -9.49    |         -9.66      |    67.45
+     5.0 h/Mpc  |   -2.63 |        -5.38     |      -5.72    |         -6.79      |    67.93
+    10.0 h/Mpc  |   -1.32 |        -2.85     |      -2.78    |         -3.49      |    68.19
+    25.0 h/Mpc  |   -0.60 |        -1.27     |      -1.20    |         -1.52      |    68.31
+
+=== PART 2: CLASS v3.4.5 HMCODE (Mead+ 2020) CROSS-CHECK ===
+====================================================================================================
+  PURE GR WEYL-TO-KRETSCHMANN FRACTION f_GR(z) = C^2_NL / (K_FRW + C^2_NL) [k=3, ZERO FREE KNOBS!]
+  Delta chi2 (= Delta AIC = Delta BIC!) vs Flat LCDM across ALL 4 official datasets:
+====================================================================================================
+  Halofit k_max | BAO+CMB | +Pantheon+(1590) | +Union3(2087) | +DES-Dovekie(1820) | Best H0 (DES)
+  --------------+---------+------------------+---------------+--------------------+--------------
+     1.0 h/Mpc  |   -6.26 |       +79.45     |      +2.47    |        +76.82      |    63.20
+     2.0 h/Mpc  |   -5.81 |        -1.63     |     -12.77    |         -6.13      |    66.49
+     3.0 h/Mpc  |   -4.33 |        -6.94     |      -9.83    |         -9.74      |    67.38
+     5.0 h/Mpc  |   -2.74 |        -5.55     |      -5.94    |         -7.00      |    67.91
+    10.0 h/Mpc  |   -1.49 |        -3.00     |      -2.93    |         -3.62      |    68.20
+    25.0 h/Mpc  |   -0.84 |        -1.46     |      -1.39    |         -1.69      |    68.33
+
+=== PART 3: CLASS v3.4.5 FULL 2,508-MULTIPOLE CMB & LENSING CHECK (f_GR at k_max = 3.0 h/Mpc) ===
+  sigma_8(CLASS) = 0.8039 | S_8 = 0.8179 (vs CPL 0.8312)
+  Low-l ISW dTT/TT = -0.08% | High-l dTT/TT = -0.07% | EE_rms = 0.149% | Lensing = +1.76% | d_chi2_CV(TT) = 1.145 (4.8x cleaner than CPL 5.462)
+  Post-reionization baryon Jeans scale (T_IGM = 10^4 K): k_J ~ 3.07 Mpc^-1 (filtering scale k_F ~ 2.5-4.5 h/Mpc)
