@@ -1,0 +1,71 @@
+==============================================================================
+SIGNATURE 1: CAUSAL-SET EVERPRESENT LAMBDA (Exact Past Light-Cone 4-Volume)
+==============================================================================
+  [Volume self-check at alpha=0.01] V*H^4: rad=0.01233 (exact 0.01496), mat=0.02526 (exact 0.03385)
+
+  alpha = 0.010 (3000 universes):
+    Survive to z=0: 100.0% | rms(|OmL_CMB|) = 0.024 | Match OmL_0 alone:  0.00%
+    Pass CMB<0.02:   59.3% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    Pass CMB<0.05:   95.6% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    (Too few realistic joint runs N=0 to estimate w_0, w_a)
+  alpha = 0.030 (3000 universes):
+    Survive to z=0: 100.0% | rms(|OmL_CMB|) = 0.074 | Match OmL_0 alone:  0.00%
+    Pass CMB<0.02:   22.2% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    Pass CMB<0.05:   50.5% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    (Too few realistic joint runs N=0 to estimate w_0, w_a)
+  alpha = 0.070 (3000 universes):
+    Survive to z=0: 100.0% | rms(|OmL_CMB|) = 0.179 | Match OmL_0 alone:  0.00%
+    Pass CMB<0.02:    9.4% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    Pass CMB<0.05:   23.6% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    (Too few realistic joint runs N=0 to estimate w_0, w_a)
+  alpha = 0.120 (3000 universes):
+    Survive to z=0:  98.5% | rms(|OmL_CMB|) = 0.356 | Match OmL_0 alone:  0.00%
+    Pass CMB<0.02:    5.5% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    Pass CMB<0.05:   13.3% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    (Too few realistic joint runs N=0 to estimate w_0, w_a)
+  alpha = 0.200 (3000 universes):
+    Survive to z=0:  53.0% | rms(|OmL_CMB|) = 2.545 | Match OmL_0 alone:  0.70%
+    Pass CMB<0.02:    2.1% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   2/3000 ( 0.07%)
+    Pass CMB<0.05:    5.0% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   4/3000 ( 0.13%)
+    (Too few realistic joint runs N=4 to estimate w_0, w_a)
+  alpha = 0.350 (3000 universes):
+    Survive to z=0:   0.9% | rms(|OmL_CMB|) = 4.080 | Match OmL_0 alone:  0.13%
+    Pass CMB<0.02:    0.0% | Joint (CMB<0.02 & OmL_0 in [0.60,0.76]):   0/3000 ( 0.00%)
+    Pass CMB<0.05:    0.1% | Joint (CMB<0.05 & OmL_0 in [0.60,0.76]):   1/3000 ( 0.03%)
+    (Too few realistic joint runs N=1 to estimate w_0, w_a)
+
+==============================================================================
+SIGNATURE 2: ROTATING KERR GW ECHOES & MASS-INFLATION ONSET FOR REAL MERGERS
+==============================================================================
+Black Hole Event                 |  M_f/Msun |   chi |  t_infl (s) | dt_echo (s) | f_echo (Hz) | t_infl/dt_echo
+------------------------------------------------------------------------------------------------------------
+GW150914 (LIGO first merger)     |      62.0 | 0.680 |      0.0398 |      0.2643 |      3.7835 |          0.151
+GW190412 (LIGO unequal mass)     |      37.0 | 0.670 |      0.0225 |      0.1557 |      6.4215 |          0.145
+GW190521 (LIGO heavy IMBH)       |     142.0 | 0.720 |      0.1118 |      0.6308 |      1.5854 |          0.177
+Hypothetical Fast Spinner        |      30.0 | 0.950 |      0.1175 |      0.2256 |      4.4333 |          0.521
+Extreme Astrophysical (Thorne)   |      30.0 | 0.998 |      0.7945 |      0.9028 |      1.1077 |          0.880
+LISA Supermassive Merger         | 1000000.0 | 0.900 |   2559.0461 |   6569.5489 |      0.0002 |          0.390
+
+==============================================================================
+SIGNATURE 3: LORENTZ-INVARIANT SWERVING BOUNDS & FERMI GRB 090510
+==============================================================================
+  Photon speed dispersion (GRB 090510): |v(E)-c|/c == 0 identically (E_QG,1 = inf > 7.6 M_P) -> PASSES!
+  Lab ultra-cold atom heating bound:    k_swerve < 3.54e-47 GeV^3
+  Naive O(1/M_P)   swerving (m^4/M_P):  k_1      = 6.35e-20 GeV^3  -> RULED OUT by 1.8e+27x!
+  Naive O(1/M_P^2) swerving (m^5/M_P^2):k_2      = 4.88e-39 GeV^3  -> RULED OUT by 1.4e+08x!
+  O(1/M_P^3) or unitary Johnston (k=0): k_3      = 3.75e-58 GeV^3  -> SURVIVES CLEANLY!
+
+==============================================================================
+SIGNATURE 4: TABLETOP QUANTUM GRAVITY (BMV ENTANGLEMENT) & SORKIN TRIPLE-SLIT
+==============================================================================
+  4A. Sorkin triple-slit interference parameter:
+      Model prediction:  kappa == 0 identically (strictly bilinear P = |A_A + A_B + A_C|^2)
+      Current bounds:    |kappa| < 1e-2 (Sinha 2010), |kappa| < 1e-3 (Rengaraj 2018) -> PASSES!
+      (Whereas our earlier falsified nonlinear GPE model predicts kappa != 0.)
+
+  4B. Tabletop BMV Gravitational Entanglement (m = 1e-14 kg, d = 200 um, dx = 250 um, tau = 2.5 s):
+      Closest-branch phase phi_RL  = 0.791 rad
+      Net entangling phase Phi_ent = 0.314 rad  (concurrence = 0.156, CHSH S = 2.024)
+      Our 4D Causal-Set Worldtube model: PREDICTS YES (entanglement via shared 4D action phase e^{i S_BD / hbar})
+      Semiclassical / classical-metric Bohmian gravity: PREDICTS NO (Phi_ent = 0, S <= 2)
+      Penrose-Diosi gravity collapse: PREDICTS DECOHERENCE (visibility erased before tau = 2.5 s)

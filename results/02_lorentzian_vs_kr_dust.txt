@@ -1,0 +1,43 @@
+===================================================================================
+  CARLIP / SURYA CONJECTURE TEST: REAL-TIME 4D LORENTZIAN e^{i b S} vs. KR DUST
+===================================================================================
+
+>>> Unrestricted Poset Ensemble at N = 12 (smearing eps = 0.25):
+  Action Spread Comparison (Higher std(S) => Stronger Lorentzian Destructive Cancellation!):
+    KR Dust (h <= 3, 35.5% of posets)   : <S> =  +8.06,  std(S) =  0.78
+    Extended (h >= 5, 12.5% of posets)  : <S> = +10.61,  std(S) =  0.95
+    Exact 4D Minkowski Sprinklings      : <S> =  +8.71,  std(S) =  0.67
+
+  beta | |Z_KR|  | |Z_ext| | |Z_Mink4D| | Ratio |Z_KR/Z_Mink| | Full Unrest. Re[<h>_Lor] | Re[<R>_Lor]
+  -----+---------+---------+------------+---------------------+--------------------------+------------
+  0.00 | 1.00000 | 1.00000 |   1.00000  |       1.0000        |           3.774          |   0.3925
+  0.40 | 0.95209 | 0.93016 |   0.96500  |       0.9866        |           3.756          |   0.3898
+  0.80 | 0.82337 | 0.75221 |   0.86827  |       0.9483        |           3.701          |   0.3815
+  1.20 | 0.65066 | 0.53599 |   0.73103  |       0.8901        |           3.604          |   0.3678
+
+>>> Unrestricted Poset Ensemble at N = 14 (smearing eps = 0.25):
+  Action Spread Comparison (Higher std(S) => Stronger Lorentzian Destructive Cancellation!):
+    KR Dust (h <= 3, 24.5% of posets)   : <S> =  +9.25,  std(S) =  0.99
+    Extended (h >= 5, 17.5% of posets)  : <S> = +12.15,  std(S) =  1.15
+    Exact 4D Minkowski Sprinklings      : <S> =  +9.98,  std(S) =  0.80
+
+  beta | |Z_KR|  | |Z_ext| | |Z_Mink4D| | Ratio |Z_KR/Z_Mink| | Full Unrest. Re[<h>_Lor] | Re[<R>_Lor]
+  -----+---------+---------+------------+---------------------+--------------------------+------------
+  0.00 | 1.00000 | 1.00000 |   1.00000  |       1.0000        |           3.941          |   0.3831
+  0.40 | 0.92450 | 0.89937 |   0.94991  |       0.9732        |           3.927          |   0.3808
+  0.80 | 0.73441 | 0.65847 |   0.81691  |       0.8990        |           3.884          |   0.3735
+  1.20 | 0.50916 | 0.40015 |   0.64184  |       0.7933        |           3.813          |   0.3611
+
+>>> Unrestricted Poset Ensemble at N = 12 (smearing eps = 1.00):
+  Action Spread Comparison (Higher std(S) => Stronger Lorentzian Destructive Cancellation!):
+    KR Dust (h <= 3, 35.9% of posets)   : <S> = +17.33,  std(S) = 47.26
+    Extended (h >= 5, 12.4% of posets)  : <S> = +33.67,  std(S) = 51.31
+    Exact 4D Minkowski Sprinklings      : <S> = +14.02,  std(S) = 13.56
+
+  beta | |Z_KR|  | |Z_ext| | |Z_Mink4D| | Ratio |Z_KR/Z_Mink| | Full Unrest. Re[<h>_Lor] | Re[<R>_Lor]
+  -----+---------+---------+------------+---------------------+--------------------------+------------
+  0.00 | 1.00000 | 1.00000 |   1.00000  |       1.0000        |           3.768          |   0.3908
+  0.40 | 0.04751 | 0.01288 |   0.10031  |       0.4737        |           2.986          |   0.2969
+  0.80 | 0.00167 | 0.00662 |   0.03062  |       0.0547        |           4.238          |   0.4895
+  1.20 | 0.00242 | 0.00379 |   0.00963  |       0.2516        |           3.892          |   0.4004
+

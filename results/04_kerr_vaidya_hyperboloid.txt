@@ -1,0 +1,11 @@
+============================================================================================================
+FRONTIER #2A (STRICT NULL-CONTROLLED): CLOSED CURVED ALEXANDROV DIAMOND 4D BENINCASA-DOWKER PROBE
+Rotating Kerr-Vaidya (chi=0.90, det(g)==-1 exact), rho=360000 (ell=0.0408), T_d=0.31, eps=0.25, 150 trials
+============================================================================================================
+
+  0) Flat Minkowski NULL CONTROL (M=0)     | K*l^4= 0.000 | <Nd>=436.9 | wall=0.00% | R_BD =   -485.2 +-  531.8 ( -0.9 sig)
+  1) Weak-Field Vacuum Kerr CONTROL (r=2.50M) | K*l^4= 0.000 | <Nd>=452.2 | wall=0.00% | R_BD =   +102.3 +-  598.3 ( +0.2 sig)
+  2) Inner-Horizon Vacuum Kerr (r=0.56M)   | K*l^4= 0.004 | <Nd>=322.9 | wall=0.00% | R_BD =     +2.2 +-  433.7 ( +0.0 sig)
+  3) Deep Vacuum Kerr (r=0.28M, K*l^4~0.28) | K*l^4= 0.277 | <Nd>=358.7 | wall=0.00% | R_BD =    -90.6 +-  485.2 ( -0.2 sig)
+  4) Mass-Inflated Kerr-Vaidya (r=0.56M, g=3) | K*l^4= 0.004 | <Nd>=354.6 | wall=0.00% | R_BD =   -150.0 +-  475.8 ( -0.3 sig)
+  5) Trans-Planck Mass-Inflated (r=0.24M,g=3) | K*l^4= 0.698 | <Nd>=389.3 | wall=0.00% | R_BD =   -482.8 +-  527.8 ( -0.9 sig)

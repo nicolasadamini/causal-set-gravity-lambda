@@ -1,0 +1,39 @@
+===================================================================================
+  EXACT 3+1D DOU-SORKIN / RIDEOUT-ZOHREN ROTATING KERR HORIZON ENTROPY (v3)
+  Exact Definition: x in P_out max in ALL P, y in F_in min in ALL F, x < y
+===================================================================================
+
+[Checks 1 & 2] Flat 3+1D Rindler Control (Box-Thickness & Lorentz Boost Invariance):
+  Slab +/-2.4 l_P, Boost v = 0.00c   : All = 7.430 +/- 0.276 | Strict DS = 0.0367 +/- 0.0052
+  Slab +/-3.2 l_P, Boost v = 0.00c   : All = 6.989 +/- 0.264 | Strict DS = 0.0283 +/- 0.0035
+  Slab +/-2.4 l_P, Boost v = 0.60c   : All = 7.320 +/- 0.329 | Strict DS = 0.0268 +/- 0.0034
+  (Exact 4D analytical Rideout-Zohren benchmark: ~0.48 links/l_CS^2!)
+
+[Check 3] Schwarzschild (chi = 0.00) Mass Scaling (Area Law vs. Volume Law):
+  Mass M | Exact Area A |  All Links / A  | Strict DS <N_str> | Strict c_DS = N_str / A | N_str / M^3
+  -------+--------------+-----------------+-------------------+-------------------------+------------
+    1.5  |    113.10    | 6.314 +/- 0.472 |    4.0 +/- 0.6   |    0.0354 +/- 0.0049     |    1.19
+    2.0  |    201.06    | 7.371 +/- 0.242 |    6.9 +/- 0.7   |    0.0344 +/- 0.0037     |    0.86
+    2.5  |    314.16    | 6.963 +/- 0.148 |   14.1 +/- 1.1   |    0.0448 +/- 0.0036     |    0.90
+    3.0  |    452.39    | 6.899 +/- 0.181 |   18.2 +/- 1.4   |    0.0403 +/- 0.0030     |    0.68
+
+[Check 4] Rotating Kerr Spin Scaling at FIXED Mass M = 2.5 l_P (A_Kerr shrinks 40%!):
+  Spin chi |  r_+  | Exact A_Kerr | All Links/A | Strict <N_str> | Strict c_DS = N_str/A | N_str/(16pi M^2)
+  ---------+-------+--------------+-------------+----------------+-----------------------+-----------------
+    0.00   |  5.00 |    314.16    |    6.748    |  14.2 +/- 0.8 |   0.0451 +/- 0.0025   |      0.0451
+    0.50   |  4.67 |    293.11    |    6.762    |  12.1 +/- 1.5 |   0.0412 +/- 0.0050   |      0.0385
+    0.75   |  4.15 |    260.98    |    6.970    |   8.4 +/- 0.9 |   0.0323 +/- 0.0035   |      0.0268
+    0.90   |  3.59 |    225.55    |    6.169    |   8.0 +/- 0.7 |   0.0355 +/- 0.0032   |      0.0255
+    0.98   |  3.00 |    188.34    |    5.993    |   6.5 +/- 0.7 |   0.0345 +/- 0.0038   |      0.0207
+
+[Check 5] Bekenstein-Hawking S = A / (4 l_P^2) & Framed B4 Link Microstate Match (Strict DS Molecules):
+  Universal 3+1D Rindler c_DS = 0.0325  |  Rotating Kerr avg c_DS = 0.0377 molecules / l_CS^2
+  Matching S_BH = s_link * N_DS = A / (4 l_P^2) ==> l_CS / l_P = sqrt(4 * c_DS * ln(d_eff)):
+
+  Link Microstate Model             | d_eff | s_link=ln(d) | Required l_CS / l_P
+  ----------------------------------+-------+--------------+--------------------
+  Bare 0/1 link (1 bit)             |    2  |    0.6931    |       0.3233
+  SU(2)_tether spin-1/2 (2 states)  |    2  |    0.6931    |       0.3233
+  B4 Color triplet (3 states)       |    3  |    1.0986    |       0.4071
+  B4 4-strand Pati-Salam (4 states) |    4  |    1.3863    |       0.4573
+  Full B4 x SU(2)_tether (8 states) |    8  |    2.0794    |       0.5601
