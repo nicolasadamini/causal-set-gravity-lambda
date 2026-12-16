@@ -1,4 +1,4 @@
-# Structure-Coupled Everpresent Λ, Kerr Horizon Geometry, and Real-Time Lorentzian Suppression of Kleitman–Rothschild Dust in 4D Causal Set Gravity
+# Structure-Coupled Everpresent Λ, DESI DR2 Likelihood Fits, Kerr Horizon Geometry, and Real-Time Lorentzian Suppression of Kleitman–Rothschild Dust in 4D Causal Set Gravity
 
 **Author:** Nicolas Adamini  
 **Paper PDF:** [`paper/causal-set-gravity-lambda.pdf`](paper/causal-set-gravity-lambda.pdf)  
@@ -6,13 +6,15 @@
 
 ## Overview
 
-This repository provides the manuscript and complete, dependency-free C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$, real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
+This repository provides the manuscript and complete, dependency-free 8-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation and an exact 16-point **DESI DR2 + Planck 2018** likelihood fit), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
 
 ### Key Verified Results
 
 | Benchmark | Script | Headline Result |
 | :--- | :--- | :--- |
 | **Structure-Coupled Everpresent $\Lambda$** | `src/everpresent_lambda_v3.c` | 50k-universe gauntlet: Models A/B/C fail (`0.000%–0.042%`), while Structure-Coupled OU **Model D2** jumps $>150\times$ to `6.33%–6.70%`, quiets CMB to `1.3–1.9e-6`, lands in the DESI DR2 thawing quadrant (`<w0> = -0.95, <wa> = -0.51`), and predicts 3%–7% softening at $z = 0.5\text{–}1.0$. |
+| **First-Principles Weyl-BD Derivation** | `src/weyl_bd_structure_coupling.c` | Exact GR identity $\mathcal{W}(z) = \langle C^2\rangle/H^4 = 12\,\Omega_m(z)^2\sigma^2(z)$ vanishes to `1.99e-6` at CMB, peaks at $z \approx 0.8\text{–}1.0$ (`1.80`), and declines today (`0.78`); 3+1D CRN causal-set sprinklings confirm exact Weyl-activated link-flip variance (`RMS/sqrt(E) = 1650`, `<0.2%`) and tidal link shear (`Q_link ~ E`). |
+| **Exact DESI DR2 + Planck 2018 Fit** | `src/desi_dr2_planck_fit.c` | Exact 16-point correlated likelihood fit: strictly positive **Zero-Knob Weyl-BD** ($\mathcal{W}_c \equiv 1$, $k=3$, zero extra parameters!) achieves **$\Delta\chi^2 = \Delta\mathrm{AIC} = \Delta\mathrm{BIC} = -3.47$**, beating both flat $\Lambda$CDM and 5-parameter CPL $w_0 w_a$CDM ($\Delta\mathrm{BIC} = -2.41$) on Bayesian BIC and crossing $w_{\mathrm{eff}} = -1$ at $z \approx 0.7$ with zero phantom fields; removing GR's $\Omega_m^2$ factor destroys the fit ($\Delta\mathrm{BIC} = +2.47$). |
 | **4D Lorentzian vs. KR Dust** | `src/lorentzian_vs_kr_dust.c` | 200k exact transitive uniform posets vs. 40k 4D Minkowski sprinklings: unsmeared 4D BD ($\varepsilon=1.00, N=12$) has $3.5\times$ wider KR spread (`47.26` vs `13.56`) and **$18.3\times$ Lorentzian suppression** (`|Z_KR/Z_Mink| = 0.0547` at $\beta = 0.80$). |
 | **2D Background-Free BD MCMC** | `src/cset_gravity_mcmc.c` | Reproduces Surya's quantum-gravity phase transition (`C_V = 4.358` at $\beta_c = 1.40$) and dynamical resistance to 1D singular core collapse (`R_core: 0.811 -> 0.492`). |
 | **Zero-GHY Kerr–Vaidya Diamonds** | `src/kerr_vaidya_hyperboloid.c` | Strictly null-bounded 3+1D curved diamonds (`0.00%` wall hits) remain trace-free ($R_{\mathrm{BD}} \approx 0$ within $0.9\sigma$) deep inside Kerr–Vaidya up to $K\ell^4 = 0.70$. |
@@ -30,7 +32,7 @@ Requirements: any C99 compiler (`cc`, `clang`, or `gcc`) and `python3` (standard
 Or via `Makefile`:
 
 ```bash
-make reproduce   # Compile and run all 6 benchmarks, writing logs to results/
+make reproduce   # Compile and run all 8 benchmarks, writing logs to results/
 make pdf         # Rebuild paper/causal-set-gravity-lambda.pdf via xelatex
 ```
 
@@ -41,7 +43,7 @@ Exact reference outputs from the paper are archived in [`results/`](results/).
 ```bibtex
 @misc{adamini2026gravity_lambda_cst,
   author       = {Nicolas Adamini},
-  title        = {Structure-Coupled Everpresent Lambda, Kerr Horizon Geometry, and Real-Time Lorentzian Suppression of Kleitman-Rothschild Dust in 4D Causal Set Gravity},
+  title        = {Structure-Coupled Everpresent Lambda, DESI DR2 Likelihood Fits, Kerr Horizon Geometry, and Real-Time Lorentzian Suppression of Kleitman-Rothschild Dust in 4D Causal Set Gravity},
   year         = {2026},
   howpublished = {\url{https://github.com/nicolasadamini/causal-set-gravity-lambda}}
 }

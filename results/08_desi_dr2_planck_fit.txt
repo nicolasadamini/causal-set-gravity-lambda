@@ -1,0 +1,41 @@
+==============================================================================================
+  EXACT OBSERVATIONAL LIKELIHOOD FIT: DESI DR2 (2025) BAO + PLANCK 2018 CMB (16 DATA POINTS)
+  CAMB-Calibrated Sound Horizon (r_d = 147.09 Mpc at Planck 2018) | Nelder-Mead Ridge Fit
+==============================================================================================
+
+[Part 1] Exact 16-Point Correlated Likelihood & Information Criteria (N_data = 16):
+  Model                        | k | chi2_BAO | chi2_CMB | chi2_TOT | Delta chi2 | Delta AIC | Delta BIC | Best-Fit Parameters
+  -----------------------------+---+----------+----------+----------+------------+-----------+-----------+-----------------------------------------
+  1) Flat LCDM (Baseline)      | 3 |   11.52  |    3.61  |   15.12  |   +0.00    |   +0.00   |   +0.00   | Om=0.3007, H0=68.52, rd=147.45
+  2) CPL w0waCDM (5-param)     | 5 |    7.13  |    0.04  |    7.17  |    -7.95   |    -3.95  |    -2.41  | w0=-0.448, wa=-1.644, Om=0.3510, H0=63.90
+  3A) Weyl-BD ZERO-KNOB (Wc=1!)| 3 |    9.47  |    2.19  |   11.66  |    -3.47   |    -3.47  |    -3.47  | Wc=1.00(fixed), Om=0.3475, H0=63.86
+  3B) Weyl-BD Positive (Wc>0)  | 4 |    9.81  |    1.80  |   11.60  |    -3.52   |    -1.52  |    -0.75  | Wc=1.491, Om=0.3554, H0=63.18
+  3C) Weyl-BD Linear (1-param) | 4 |   10.51  |    0.18  |   10.69  |    -4.43   |    -2.43  |    -1.66  | lam_W=+2.567, Om=0.3844, H0=61.00
+  4) Control: sig^2 (no Om2)   | 4 |   12.16  |    2.66  |   14.82  |    -0.30   |    +1.70  |    +2.47  | lam_S=+0.091, Om=0.2971, H0=69.02
+
+[Part 2] Bin-by-Bin DESI DR2 Residuals (Flat LCDM vs. Zero-Knob Weyl-BD Wc=1 & Positive Weyl-BD):
+  Tracer     |  z_eff | Obs D_M/r_d  | LCDM  | Wc=1  | W-Pos || Obs D_H/r_d  | LCDM  | Wc=1  | W-Pos
+  -----------+--------+--------------+-------+-------+-------++--------------+-------+-------+------
+  LRG1       |  0.510 | 13.588+-0.167 | 13.31 | 13.42 | 13.43 || 21.863+-0.425 | 22.53 | 22.14 | 22.07
+  LRG2       |  0.706 | 17.351+-0.177 | 17.47 | 17.51 | 17.52 || 19.455+-0.330 | 20.04 | 19.72 | 19.67
+  LRG3+ELG1  |  0.934 | 21.576+-0.152 | 21.75 | 21.73 | 21.72 || 17.641+-0.193 | 17.50 | 17.31 | 17.29
+  ELG2       |  1.321 | 27.601+-0.318 | 27.82 | 27.76 | 27.75 || 14.176+-0.221 | 14.05 | 14.01 | 14.01
+  QSO        |  1.484 | 30.512+-0.760 | 30.01 | 29.95 | 29.94 || 12.817+-0.516 | 12.87 | 12.87 | 12.88
+  Lya QSO    |  2.330 | 38.988+-0.531 | 38.92 | 38.89 | 38.89 ||  8.632+-0.101 |  8.63 |  8.67 |  8.68
+
+[Part 3] Effective Equation of State w_eff(z) of Strictly Positive Weyl-BD (Zero-Knob Wc=1 vs. Best Wc):
+    z = 0.00 : [Wc=1] rho=0.9995, w_eff=-0.519  ||  [Best Wc=1.49] rho=0.9995, w_eff=-0.449
+    z = 0.25 : [Wc=1] rho=1.2468, w_eff=-0.796  ||  [Best Wc=1.49] rho=1.2924, w_eff=-0.760
+    z = 0.50 : [Wc=1] rho=1.3386, w_eff=-0.934  ||  [Best Wc=1.49] rho=1.4047, w_eff=-0.925
+    z = 0.75 : [Wc=1] rho=1.3530, w_eff=-1.016  ||  [Best Wc=1.49] rho=1.4186, w_eff=-1.028
+    z = 1.00 : [Wc=1] rho=1.3278, w_eff=-1.076  ||  [Best Wc=1.49] rho=1.3818, w_eff=-1.102
+    z = 1.50 : [Wc=1] rho=1.2239, w_eff=-1.167  ||  [Best Wc=1.49] rho=1.2432, w_eff=-1.212
+    z = 2.00 : [Wc=1] rho=1.0952, w_eff=-1.240  ||  [Best Wc=1.49] rho=1.0823, w_eff=-1.294
+
+[Part 4] True Stochastic Weyl-Coupled Everpresent Lambda (4,000 Live Universes, H0 on Exact CMB Ridge):
+  Noise alpha | Frac Beat LCDM | Best Stoch chi2 (Delta vs LCDM) | Median Delta_chi2 | Exact ln(Z_stoch / Z_LCDM)
+  ------------+----------------+---------------------------------+-------------------+---------------------------
+     0.15     |     20.57%     |        10.41  ( -4.71)         |        +2.87      |          -0.364
+     0.30     |     16.05%     |         8.53  ( -6.59)         |        +7.68      |          -0.346
+     0.50     |      9.75%     |         7.91  ( -7.22)         |       +18.07      |          -0.670
+     0.80     |      4.72%     |         8.35  ( -6.78)         |       +38.41      |          -1.335
