@@ -34,8 +34,12 @@ echo "=== [7/8] First-Principles 3+1D Causal-Set Derivation of Weyl Structure Co
 "$CC" -O3 "$ROOT/src/weyl_bd_structure_coupling.c" -lm -o "$ROOT/bin/weyl_bd_structure_coupling"
 "$ROOT/bin/weyl_bd_structure_coupling" | tee "$ROOT/results/07_weyl_bd_structure_coupling.txt"
 
-echo "=== [8/8] Exact DESI DR2 (2025) BAO + Planck 2018 CMB Likelihood Fit & Bayesian Evidence ==="
+echo "=== [8/9] Exact DESI DR2 (2025) BAO + Planck 2018 CMB Likelihood Fit & Bayesian Evidence ==="
 "$CC" -O3 "$ROOT/src/desi_dr2_planck_fit.c" -lm -o "$ROOT/bin/desi_dr2_planck_fit"
 "$ROOT/bin/desi_dr2_planck_fit" | tee "$ROOT/results/08_desi_dr2_planck_fit.txt"
 
-echo "=== ALL 8 BENCHMARKS COMPLETED SUCCESSFULLY ==="
+echo "=== [9/9] Multi-Core 4D Lorentzian KR Scaling Law up to N = 64 (8 CPU Threads) ==="
+"$CC" -O3 -pthread "$ROOT/src/lorentzian_kr_scaling_multicore.c" -lm -o "$ROOT/bin/lorentzian_kr_scaling_multicore"
+"$ROOT/bin/lorentzian_kr_scaling_multicore" | tee "$ROOT/results/09_lorentzian_kr_scaling_multicore.txt"
+
+echo "=== ALL 9 BENCHMARKS COMPLETED SUCCESSFULLY ==="

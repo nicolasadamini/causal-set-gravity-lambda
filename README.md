@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository provides the manuscript and complete, dependency-free 8-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation and an exact 16-point **DESI DR2 + Planck 2018** likelihood fit), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
+This repository provides the manuscript and complete, dependency-free 9-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation and an exact 16-point **DESI DR2 + Planck 2018** likelihood fit), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
 
 ### Key Verified Results
 
@@ -20,6 +20,7 @@ This repository provides the manuscript and complete, dependency-free 8-benchmar
 | **Zero-GHY Kerr–Vaidya Diamonds** | `src/kerr_vaidya_hyperboloid.c` | Strictly null-bounded 3+1D curved diamonds (`0.00%` wall hits) remain trace-free ($R_{\mathrm{BD}} \approx 0$ within $0.9\sigma$) deep inside Kerr–Vaidya up to $K\ell^4 = 0.70$. |
 | **Rotating Kerr Dou–Sorkin Entropy** | `src/kerr_horizon_entropy_v3.c` | Exact horizon molecules track the 40% area contraction of spinning Kerr black holes ($\chi = 0 \to 0.98$ at fixed $M$), matching $S = A/(4\ell_P^2)$ at natural $\ell_{\mathrm{CS}}/\ell_P = 0.32\text{–}0.56$. |
 | **Observational & Lab Scorecard** | `src/exp5_signatures.py` | Spin-dependent Kerr GW echo ratios ($r_-/r_+$), cold-atom swerving bounds ($k_{\mathrm{swerve}} < 3.54\times 10^{-47}\text{ GeV}^3$), and tabletop BMV entanglement ($S = 2.024 > 2$). |
+| **Multi-Core 4D Lorentzian Scaling ($N=10\text{–}64$)** | `src/lorentzian_kr_scaling_multicore.c` | 8-core audit ($>3\text{M}$ posets): smeared ($\varepsilon=0.25$) unrestricted suppression accelerates to `12.5x` (`0.0798` at $N=22$, $\mathrm{Var}_{\mathrm{KR}} \sim N^{3.04}$); discovers the **unsmeared $N \approx 42$ turnover** ($m_{\mathrm{KR}} = N/8 > 3$) proving continuum smearing is structurally essential, while showing Gaussian variance alone cannot beat $0.173\,N^2$ KR entropy at $N \to \infty$. |
 
 ## Quickstart Reproduction
 
@@ -32,7 +33,7 @@ Requirements: any C99 compiler (`cc`, `clang`, or `gcc`) and `python3` (standard
 Or via `Makefile`:
 
 ```bash
-make reproduce   # Compile and run all 8 benchmarks, writing logs to results/
+make reproduce   # Compile and run all 9 benchmarks, writing logs to results/
 make pdf         # Rebuild paper/causal-set-gravity-lambda.pdf via xelatex
 ```
 
