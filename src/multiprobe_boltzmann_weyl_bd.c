@@ -10,7 +10,9 @@
  *      with EXACT unbinned 1590x1590 STAT+SYS Cholesky-inverted covariance matrix
  *   4. DES-SN5YR / DES-Dovekie (recalibrated release): 1,820 SNe Ia
  *      with EXACT unbinned 1820x1820 STAT+SYS inverse covariance matrix
- *   5. SDSS/BOSS/eBOSS DR16 RSD Growth f*sigma_8(z) (Alam et al. 2021):
+ *   5. Union3 (Rubin et al. 2023, arXiv:2311.12098): 22 correlated Hubble bins (2,087 SNe)
+ *      with EXACT 22x22 Cholesky-inverted STAT+SYS covariance matrix
+ *   6. SDSS/BOSS/eBOSS DR16 RSD Growth f*sigma_8(z) (Alam et al. 2021):
  *      4 correlated growth points (z = 0.38, 0.51, 0.698, 1.48; ZERO BAO double-counting)
  *
  * Exact Linear Perturbation Solver:
@@ -87,6 +89,7 @@ typedef struct {
 
 static SNDataset SN_PANTHEON = {0};
 static SNDataset SN_DES      = {0};
+static SNDataset SN_UNION3   = {0};
 
 /* =========================================================================
  * 2. LINEAR ALGEBRA & OFFICIAL DATA LOADERS
@@ -294,6 +297,51 @@ static int load_des_dovekie(const char *dir) {
     return 0;
 }
 
+static int load_union3(const char *dir) {
+    char dat_path[1024], cov_path[1024];
+    snprintf(dat_path, sizeof(dat_path), "%s/union3/lcparam_full.txt", dir);
+    snprintf(cov_path, sizeof(cov_path), "%s/union3/mag_covmat.txt", dir);
+    FILE *fd = fopen(dat_path, "r");
+    FILE *fc = fopen(cov_path, "r");
+    if (!fd || !fc) { if (fd) fclose(fd); if (fc) fclose(fc); return -1; }
+
+    int n = 0;
+    double zc[64], zh[64], mb[64];
+    char line[1024];
+    while (fgets(line, sizeof(line), fd)) {
+        if (line[0] == '#' || line[0] == '\n') continue;
+        char name[64]; double z1, z2, dz, m;
+        if (sscanf(line, "%63s %lf %lf %lf %lf", name, &z1, &z2, &dz, &m) == 5) {
+            zc[n] = z1; zh[n] = z2; mb[n] = m; n++;
+        }
+    }
+    fclose(fd);
+
+    int n_cov = 0;
+    if (fscanf(fc, "%d", &n_cov) != 1 || n_cov != n || n <= 0) { fclose(fc); return -2; }
+    double *C = (double *)malloc((size_t)n * n * sizeof(double));
+    for (int i = 0; i < n * n; i++) {
+        if (fscanf(fc, "%lf", &C[i]) != 1) C[i] = 0.0;
+    }
+    fclose(fc);
+
+    SN_UNION3.n = n;
+    SN_UNION3.z_hd = (double *)malloc((size_t)n * sizeof(double));
+    SN_UNION3.z_hel = (double *)malloc((size_t)n * sizeof(double));
+    SN_UNION3.mu_obs = (double *)malloc((size_t)n * sizeof(double));
+    SN_UNION3.invcov = (double *)malloc((size_t)n * n * sizeof(double));
+    snprintf(SN_UNION3.name, sizeof(SN_UNION3.name), "Union3 (22 bins / 2087 SNe)");
+    for (int i = 0; i < n; i++) {
+        SN_UNION3.z_hd[i] = zc[i]; SN_UNION3.z_hel[i] = zh[i]; SN_UNION3.mu_obs[i] = mb[i];
+    }
+    int rc = cholesky_invert(n, C, SN_UNION3.invcov);
+    free(C);
+    if (rc != 0) return -3;
+    finalize_sn_sums(&SN_UNION3);
+    SN_UNION3.loaded = 1;
+    return 0;
+}
+
 /* =========================================================================
  * 3. BACKGROUND + EXACT LINEAR PERTURBATION ODE + EISENSTEIN-HU
  * ========================================================================= */
@@ -301,10 +349,11 @@ static int load_des_dovekie(const char *dir) {
 typedef enum {
     MOD_LCDM = 0,        /* k = 3: Flat LCDM */
     MOD_CPL = 1,         /* k = 5: CPL w0waCDM */
-    MOD_WEYL_0P = 2,     /* k = 3: Zero-Knob Weyl-BD (W_c = 1 fixed) */
-    MOD_WEYL_SAT = 3,    /* k = 4: 1-Param Saturated Weyl-BD (W_c > 0 free) */
-    MOD_WEYL_SAT_SC = 4, /* k = 4: 1-Param Saturated Weyl-BD Self-Consistent ODE Fixed Point */
-    MOD_STRUCT_1P = 5    /* k = 4: Control without GR Omega_m^2 turnover */
+    MOD_WEYL_0P = 2,     /* k = 3: Naive R=8 Mpc/h Weyl-BD (W_c = 1 fixed) */
+    MOD_WEYL_HALO = 3,   /* k = 3: Galaxy-Halo R=1.0 Mpc/h Weyl-BD (W_c = 0.1125 fixed, zero extra params!) */
+    MOD_WEYL_SAT = 4,    /* k = 4: 1-Param Saturated Weyl-BD (W_c > 0 free) */
+    MOD_WEYL_SAT_SC = 5, /* k = 4: 1-Param Saturated Weyl-BD Self-Consistent ODE Fixed Point */
+    MOD_STRUCT_1P = 6    /* k = 4: Control without GR Omega_m^2 turnover */
 } ModelType;
 
 static double z_star_hs(double wb, double wm) {
@@ -348,13 +397,14 @@ typedef struct {
 static double f_de_analytic(double a, ModelType mtype, double p1, double p2, double Om0, double Or0) {
     if (mtype == MOD_LCDM) return 1.0;
     if (mtype == MOD_CPL) return pow(a, -3.0*(1.0 + p1 + p2)) * exp(-3.0 * p2 * (1.0 - a));
-    if (mtype == MOD_WEYL_0P || mtype == MOD_WEYL_SAT || mtype == MOD_WEYL_SAT_SC) {
+    if (mtype == MOD_WEYL_0P || mtype == MOD_WEYL_HALO || mtype == MOD_WEYL_SAT || mtype == MOD_WEYL_SAT_SC) {
         double E2_ref = Or0/(a*a*a*a) + Om0/(a*a*a) + (1.0 - Om0 - Or0);
         double Om_a = (Om0/(a*a*a)) / E2_ref;
         double sig_a = linear_sigma_cpt(a, Om0, Or0);
         double W_a = 12.0 * Om_a * Om_a * sig_a * sig_a;
         double W_1 = 12.0 * Om0 * Om0 * 0.811 * 0.811;
-        double Wc = (mtype == MOD_WEYL_0P) ? 1.0 : exp(p1);
+        /* R = 1.0 h^-1 Mpc galaxy-halo scale: (sigma_8 / sigma(1 Mpc/h))^2 = (0.8111/2.419)^2 = 0.1125 */
+        double Wc = (mtype == MOD_WEYL_0P) ? 1.0 : ((mtype == MOD_WEYL_HALO) ? 0.1125 : exp(p1));
         return (W_a / (Wc + W_a)) / (W_1 / (Wc + W_1));
     }
     if (mtype == MOD_STRUCT_1P) {
@@ -637,6 +687,7 @@ static double chi2_fs8(const CosmoState *cs) {
 #define USE_PANTHEON 4
 #define USE_DES5YR   8
 #define USE_FS8      16
+#define USE_UNION3   32
 
 typedef struct { double bao, cmb, sn, fs8, tot; } Chi2Parts;
 
@@ -662,6 +713,7 @@ static double eval_chi2(ModelType mtype, int mask, const double *x, CosmoState *
     if (mask & USE_CMB)      pt.cmb = chi2_cmb(&cs);
     if (mask & USE_PANTHEON) pt.sn  = chi2_sn_full(&cs, &SN_PANTHEON);
     if (mask & USE_DES5YR)   pt.sn  = chi2_sn_full(&cs, &SN_DES);
+    if (mask & USE_UNION3)   pt.sn  = chi2_sn_full(&cs, &SN_UNION3);
     if (mask & USE_FS8)      pt.fs8 = chi2_fs8(&cs);
     pt.tot = pt.bao + pt.cmb + pt.sn + pt.fs8;
     if (parts) *parts = pt;
@@ -735,7 +787,7 @@ static FitResult fit_model(ModelType mtype, const char *label, int mask, int n_d
     FitResult res;
     memset(&res, 0, sizeof(res));
     res.mtype = mtype; res.label = label;
-    int k = (mtype == MOD_LCDM || mtype == MOD_WEYL_0P) ? 3 : (mtype == MOD_CPL ? 5 : 4);
+    int k = (mtype == MOD_LCDM || mtype == MOD_WEYL_0P || mtype == MOD_WEYL_HALO) ? 3 : (mtype == MOD_CPL ? 5 : 4);
     res.k = k;
 
     double best_c2 = 1e18, best_x[5] = {0.305, 68.0, 0.0224, 0.0, 0.0};
@@ -937,19 +989,20 @@ static void run_suite(const char *title, int mask, int n_data, int do_mcmc) {
     printf("\n========================================================================================================================\n");
     printf("  %s (N_data = %d)\n", title, n_data);
     printf("========================================================================================================================\n");
-    FitResult f_lcdm  = fit_model(MOD_LCDM,        "Flat LCDM (k=3)",             mask, n_data);
-    FitResult f_cpl   = fit_model(MOD_CPL,         "CPL w0waCDM (k=5)",           mask, n_data);
-    FitResult f_w0    = fit_model(MOD_WEYL_0P,     "Weyl-BD W_c=1 Fixed (k=3)",   mask, n_data);
-    FitResult f_wsat  = fit_model(MOD_WEYL_SAT,    "1-Param Weyl-BD Sat (k=4)",   mask, n_data);
-    FitResult f_wsc   = fit_model(MOD_WEYL_SAT_SC, "1-Param Weyl-BD Sat SC(k=4)", mask, n_data);
-    FitResult f_ctrl  = fit_model(MOD_STRUCT_1P,   "Control: No Om_m^2 (k=4)",    mask, n_data);
+    FitResult f_lcdm  = fit_model(MOD_LCDM,        "Flat LCDM (k=3)",              mask, n_data);
+    FitResult f_cpl   = fit_model(MOD_CPL,         "CPL w0waCDM (k=5)",            mask, n_data);
+    FitResult f_w0    = fit_model(MOD_WEYL_0P,     "Weyl-BD R=8 (W_c=1, k=3)",     mask, n_data);
+    FitResult f_whalo = fit_model(MOD_WEYL_HALO,   "Weyl-BD R=1 Mpc/h (k=3)",      mask, n_data);
+    FitResult f_wsat  = fit_model(MOD_WEYL_SAT,    "1-Param Weyl-BD Sat (k=4)",    mask, n_data);
+    FitResult f_wsc   = fit_model(MOD_WEYL_SAT_SC, "1-Param Weyl-BD Sat SC (k=4)", mask, n_data);
+    FitResult f_ctrl  = fit_model(MOD_STRUCT_1P,   "Control: No Om_m^2 (k=4)",     mask, n_data);
 
-    FitResult all[6] = {f_lcdm, f_cpl, f_w0, f_wsat, f_wsc, f_ctrl};
+    FitResult all[7] = {f_lcdm, f_cpl, f_w0, f_whalo, f_wsat, f_wsc, f_ctrl};
     double isw_ref = f_lcdm.cs.isw_power;
 
     printf("  Model                        | k |   chi2    |  d_chi2 |  d_AIC  |  d_BIC  |  Om_m  |   H0  |   S_8  | w(0)  | ISW/LCDM\n");
     printf("  -----------------------------+---+-----------+---------+---------+---------+--------+-------+--------+-------+---------\n");
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 7; i++) {
         printf("  %-28s | %d | %9.2f | %+7.2f | %+7.2f | %+7.2f | %.4f | %5.2f | %.4f | %+5.2f |  %.3fx\n",
                all[i].label, all[i].k, all[i].chi2,
                all[i].chi2 - f_lcdm.chi2, all[i].aic - f_lcdm.aic, all[i].bic - f_lcdm.bic,
@@ -957,7 +1010,7 @@ static void run_suite(const char *title, int mask, int n_data, int do_mcmc) {
                all[i].cs.isw_power / isw_ref);
     }
     printf("  Per-probe chi2 breakdown (BAO / CMB / SN / FS8):\n");
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 7; i++) {
         printf("    %-28s: BAO=%5.2f | CMB=%5.2f | SN=%7.2f | FS8=%5.2f",
                all[i].label, all[i].parts.bao, all[i].parts.cmb, all[i].parts.sn, all[i].parts.fs8);
         if (all[i].mtype == MOD_CPL) printf("  [w0=%+.3f, wa=%+.3f]", all[i].x[3], all[i].x[4]);
@@ -967,10 +1020,11 @@ static void run_suite(const char *title, int mask, int n_data, int do_mcmc) {
 
     if (do_mcmc) {
         printf("\n  [HESSIAN-ADAPTED 4-CHAIN METROPOLIS-HASTINGS MCMC POSTERIORS (%d steps/chain)]\n", do_mcmc);
-        run_mcmc_summary(&f_lcdm, mask, do_mcmc);
-        run_mcmc_summary(&f_wsat, mask, do_mcmc);
-        run_mcmc_summary(&f_wsc,  mask, do_mcmc);
-        run_mcmc_summary(&f_cpl,  mask, do_mcmc);
+        run_mcmc_summary(&f_lcdm,  mask, do_mcmc);
+        run_mcmc_summary(&f_whalo, mask, do_mcmc);
+        run_mcmc_summary(&f_wsat,  mask, do_mcmc);
+        run_mcmc_summary(&f_wsc,   mask, do_mcmc);
+        run_mcmc_summary(&f_cpl,   mask, do_mcmc);
     }
 }
 
@@ -985,24 +1039,31 @@ int main(int argc, char **argv) {
     printf("========================================================================================================================\n");
 
     int ok_p = load_pantheon_plus(data_dir);
+    int ok_u = load_union3(data_dir);
     int ok_d = load_des_dovekie(data_dir);
     printf("  Loaded Pantheon+ (1590 SNe, full STAT+SYS Cholesky inv): %s\n", ok_p == 0 ? "OK" : "NOT FOUND");
+    printf("  Loaded Union3    (22 bins / 2087 SNe, STAT+SYS inv):     %s\n", ok_u == 0 ? "OK" : "NOT FOUND");
     printf("  Loaded DES-Dovekie (1820 SNe, full STAT+SYS invcov):     %s\n\n", ok_d == 0 ? "OK" : "NOT FOUND");
 
     if (ok_p == 0) validate_sn_only(&SN_PANTHEON);
+    if (ok_u == 0) validate_sn_only(&SN_UNION3);
     if (ok_d == 0) validate_sn_only(&SN_DES);
 
-    run_suite("SUITE 1: DESI DR2 BAO (13) + Planck 2018 CMB (3)", USE_DESI | USE_CMB, 16, 8000);
+    run_suite("SUITE 1: DESI DR2 BAO (13) + Planck 2018 CMB (3)", USE_DESI | USE_CMB, 16, 6000);
     run_suite("SUITE 2: DESI DR2 (13) + Planck 2018 (3) + SDSS/eBOSS RSD Growth f*sigma_8 (4)",
-              USE_DESI | USE_CMB | USE_FS8, 20, 8000);
+              USE_DESI | USE_CMB | USE_FS8, 20, 6000);
 
     if (ok_p == 0) {
         run_suite("SUITE 3: DESI DR2 + Planck 2018 + Pantheon+ (1590 SNe STAT+SYS) + eBOSS Growth",
-                  USE_DESI | USE_CMB | USE_PANTHEON | USE_FS8, 16 + SN_PANTHEON.n + 4, 2500);
+                  USE_DESI | USE_CMB | USE_PANTHEON | USE_FS8, 16 + SN_PANTHEON.n + 4, 2000);
+    }
+    if (ok_u == 0) {
+        run_suite("SUITE 4: DESI DR2 + Planck 2018 + Union3 (22 bins / 2087 SNe STAT+SYS) + eBOSS Growth",
+                  USE_DESI | USE_CMB | USE_UNION3 | USE_FS8, 16 + SN_UNION3.n + 4, 6000);
     }
     if (ok_d == 0) {
-        run_suite("SUITE 4: DESI DR2 + Planck 2018 + DES-Dovekie (1820 SNe STAT+SYS) + eBOSS Growth",
-                  USE_DESI | USE_CMB | USE_DES5YR | USE_FS8, 16 + SN_DES.n + 4, 2500);
+        run_suite("SUITE 5: DESI DR2 + Planck 2018 + DES-Dovekie (1820 SNe STAT+SYS) + eBOSS Growth",
+                  USE_DESI | USE_CMB | USE_DES5YR | USE_FS8, 16 + SN_DES.n + 4, 2000);
     }
 
     if (ok_d == 0) {

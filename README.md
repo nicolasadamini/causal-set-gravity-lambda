@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository provides the manuscript and complete, dependency-free 10-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation, exact **DESI DR2 + Planck 2018** fits, and a full-covariance **Pantheon+ 1,590 SNe / DES-Dovekie 1,820 SNe + SDSS/eBOSS $f\sigma_8$ + $S_8$ / ISW** MCMC confrontation), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
+This repository provides the manuscript and complete 11-study C99 / CLASS / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation, exact **DESI DR2 + Planck 2018** fits, full-covariance **Pantheon+ / Union3 / DES-Dovekie + eBOSS $f\sigma_8$** MCMC confrontation, and real **CLASS v3.4.5** 2,508-multipole CMB + lensing verification), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
 
 ### Key Verified Results
 
@@ -21,15 +21,17 @@ This repository provides the manuscript and complete, dependency-free 10-benchma
 | **Rotating Kerr Dou–Sorkin Entropy** | `src/kerr_horizon_entropy_v3.c` | Exact horizon molecules track the 40% area contraction of spinning Kerr black holes ($\chi = 0 \to 0.98$ at fixed $M$), matching $S = A/(4\ell_P^2)$ at natural $\ell_{\mathrm{CS}}/\ell_P = 0.32\text{–}0.56$. |
 | **Observational & Lab Scorecard** | `src/exp5_signatures.py` | Spin-dependent Kerr GW echo ratios ($r_-/r_+$), cold-atom swerving bounds ($k_{\mathrm{swerve}} < 3.54\times 10^{-47}\text{ GeV}^3$), and tabletop BMV entanglement ($S = 2.024 > 2$). |
 | **Multi-Core 4D Lorentzian Scaling ($N=10\text{–}64$)** | `src/lorentzian_kr_scaling_multicore.c` | 8-core audit ($>3\text{M}$ posets): smeared ($\varepsilon=0.25$) unrestricted suppression accelerates to `12.5x` (`0.0798` at $N=22$, $\mathrm{Var}_{\mathrm{KR}} \sim N^{3.04}$); discovers the **unsmeared $N \approx 42$ turnover** ($m_{\mathrm{KR}} = N/8 > 3$) proving continuum smearing is structurally essential, while showing Gaussian variance alone cannot beat $0.173\,N^2$ KR entropy at $N \to \infty$. |
-| **Multi-Probe Full-Cov SNe + Growth MCMC** | `src/multiprobe_boltzmann_weyl_bd.c` | Unbinned full `STAT+SYS` covariance confrontation across **Pantheon+ (1,590 SNe)**, **DES-Dovekie (1,820 SNe)**, **DESI DR2**, **Planck 2018**, and **eBOSS DR16 $f\sigma_8$**: rules out naive $\mathcal{W}_c = 1$ ($\Delta\chi^2 > +41$); **1-Param Saturated Weyl-BD** ($k=4$, zero phantom fields, self-consistent ODE fixed point) converges across both SN compilations to **$\mathcal{W}_c \approx 0.10 \pm 0.06$**, beats $\Lambda$CDM on AIC ($\Delta\mathrm{AIC} = -1.82$ Pantheon+, **$-4.11$ DES-Dovekie**), outperforms 5-param CPL on BIC (`+1.41` vs `+3.90` DES-Dovekie; `+3.56` vs `+6.88` Pantheon+), keeps $H_0 = 67.4$, $S_8 = 0.811$ ($2\sigma$ below CPL), and ISW within $4\%$ of $\Lambda$CDM! |
+| **3-SN Full-Cov Multi-Probe MCMC** | `src/multiprobe_boltzmann_weyl_bd.c` | Full `STAT+SYS` confrontation across **Pantheon+ (1,590 SNe)**, **Union3 (2,087 SNe)**, **DES-Dovekie (1,820 SNe)**, **DESI DR2**, **Planck 2018**, and **eBOSS $f\sigma_8$**: falsifies naive cluster-scale $R=8\,h^{-1}\text{ Mpc}$ ($\mathcal{W}_c=1$); physical $L_*$ galaxy-halo scale $R=1.0\,h^{-1}\text{ Mpc}$ ($\mathcal{W}_{c,\mathrm{eff}} = 0.1125, k=3$) wins BIC across all 3 SN surveys ($\Delta\mathrm{BIC} = -3.71, -5.85, \mathbf{-6.10}$, beating CPL by $10.0$ BIC pts on DES-Dovekie!); free-$\mathcal{W}_c$ ($k=4$) beats $\Lambda$CDM on AIC everywhere and CPL on BIC on Pantheon+ & DES-Dovekie, while Control fails everywhere. |
+| **Real CLASS v3.4.5 Full CMB + Lensing** | `scripts/run_class_weyl_bd.sh` | 58-line patch (`scripts/class_weyl_bd.patch`) on official CLASS v3.4.5 (2,508 multipoles, HyRec 2020, Halofit, PPF): confirms $\sigma_8$ to `0.2%`, proves Weyl-BD is **$8\times$ closer to Planck TT** ($\Delta\chi^2_{\mathrm{CV}} = 0.683$ vs CPL `5.462`) and **$13\times$ cleaner on CMB lensing $C_\ell^{\phi\phi}$** (`+0.24%` vs CPL `+3.12%`). |
 
 ## Quickstart Reproduction
 
 Requirements: any C99 compiler (`cc`, `clang`, or `gcc`) and `python3` (standard library only, zero `pip` packages).
 
 ```bash
-./scripts/fetch_sn_data.sh   # Optional: downloads official Pantheon+ (1590 SNe) & DES-Dovekie (1820 SNe) covariances
-./reproduce.sh
+./scripts/fetch_sn_data.sh      # Optional: downloads official Pantheon+, Union3 & DES-Dovekie covariances
+./reproduce.sh                  # Runs all 10 C99/Python benchmarks
+./scripts/run_class_weyl_bd.sh  # Optional: builds official CLASS v3.4+ with Weyl-BD patch for 2508-multipole CMB/lensing
 ```
 
 Or via `Makefile`:

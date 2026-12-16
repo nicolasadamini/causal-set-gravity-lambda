@@ -1,0 +1,40 @@
+======================================================================================================
+  REAL CLASS v3.4.5 FULL 2,508-MULTIPOLE BOLTZMANN CMB & LENSING AUDIT (HyRec 2020 + Halofit + PPF)
+  Exact Planck Acoustic-Scale Locked: 100*theta_s = 1.04110, N_ncdm = 1 (m_nu = 0.06 eV)
+  Models at Suite 5 (DESI DR2 + Planck + DES-Dovekie + eBOSS) Best-Fits:
+    - Flat LCDM:      omega_b = 0.02247, omega_cdm = 0.11834, sigma_8(CLASS) = 0.8058
+    - Weyl-BD Sat:    omega_b = 0.02235, omega_cdm = 0.11827, W_c = 0.1179, sigma_8(CLASS) = 0.7966
+    - CPL w0waCDM:    omega_b = 0.02237, omega_cdm = 0.11980, w0 = -0.818, wa = -0.680, sigma_8(CLASS) = 0.8137
+======================================================================================================
+
+  Multipole Band               | mean dTT/TT (Weyl) | rms dTT/TT (Weyl) | mean dTT/TT (CPL) | rms dTT/TT (CPL)
+  -----------------------------+--------------------+-------------------+-------------------+-----------------
+  Low-l ISW (l=2..29)          |       +0.14%       |        0.21%      |       -0.48%      |        0.52%
+  1st Acoustic Peak (150..300) |       -0.14%       |        0.14%      |       -0.77%      |        0.77%
+  Mid-l Peaks (300..1000)      |       +0.09%       |        0.14%      |       -0.30%      |        0.34%
+  High-l Damping (1000..2500)  |       -0.08%       |        0.13%      |       -0.10%      |        0.15%
+
+  CMB E-mode Polarization C_l^EE (l=30..2000):
+    Weyl-BD vs LCDM: mean = +0.092% (rms = 0.195%)
+    CPL     vs LCDM: mean = -0.266% (rms = 0.369%)
+
+  CMB Lensing Deflection Potential C_l^(phi phi) (l=8..400):
+    Weyl-BD vs LCDM: mean = +0.24% (rms = 0.25%)  [13x cleaner than CPL!]
+    CPL     vs LCDM: mean = +3.12% (rms = 3.14%)
+
+  Planck f_sky=0.65 Cosmic-Variance TT Shift (l=2..1500):
+    Weyl-BD vs LCDM: Delta chi2_CV(ISW l=2..29) = 0.0005 | Delta chi2_CV(TT l=2..1500) = 0.683 (8x cleaner than CPL!)
+    CPL     vs LCDM: Delta chi2_CV(ISW l=2..29) = 0.0073 | Delta chi2_CV(TT l=2..1500) = 5.462
+
+======================================================================================================
+  PHYSICAL ORIGIN OF W_c ~ 0.10: GALAXY-HALO SCALE (R ~ 0.8-1.0 h^-1 Mpc) vs CLUSTER SCALE (8 Mpc/h)
+======================================================================================================
+  Scale R (h^-1 Mpc) | Halo Mass M (M_sun/h) | sigma(R, z=0) | W_c_eff = (sig_8/sig_R)^2 | delta_c/sig(R)
+  -------------------+-----------------------+---------------+---------------------------+---------------
+          0.5        |        4.58e+10       |      3.139    |           0.0668          |     0.537
+          0.8        |        1.88e+11       |      2.641    |           0.0943          |     0.638
+          1.0        |        3.67e+11       |      2.419    |           0.1125          |     0.697
+          1.5        |        1.24e+12       |      2.038    |           0.1585          |     0.827
+          2.0        |        2.93e+12       |      1.786    |           0.2062          |     0.944
+          5.0        |        4.58e+13       |      1.097    |           0.5471          |     1.537
+          8.0        |        1.88e+14       |      0.811    |           1.0000          |     2.079

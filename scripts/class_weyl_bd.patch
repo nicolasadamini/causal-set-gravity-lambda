@@ -1,0 +1,58 @@
+diff --git a/source/background.c b/source/background.c
+index d4e99d1..fcfba1a 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -685,6 +685,23 @@ int background_functions(
+  * @return the error status
+  */
+ 
++static double weyl_bd_log_fde(double a, double Wc, double Om0, double Or0) {
++  if (a < 1e-10) a = 1e-10;
++  double OL0 = 1.0 - Om0 - Or0;
++  double g0 = 2.5*Om0 / (pow(Om0, 4.0/7.0) - OL0 + (1.0 + 0.5*Om0)*(1.0 + OL0/70.0));
++  double E2 = Or0/(a*a*a*a) + Om0/(a*a*a) + OL0;
++  double Om = (Om0/(a*a*a)) / E2;
++  double OL = OL0 / E2;
++  double ga = 2.5*Om / (pow(Om, 4.0/7.0) - OL + (1.0 + 0.5*Om)*(1.0 + OL/70.0));
++  double a_eq = Or0 / Om0;
++  double sig = 0.811 * (a * ga / g0) / (1.0 + 1.5 * a_eq / a);
++  double Wa = 12.0 * Om * Om * sig * sig;
++  double W1 = 12.0 * Om0 * Om0 * 0.811 * 0.811;
++  double fa = Wa / (Wc + Wa);
++  double f1 = W1 / (Wc + W1);
++  return log(fmax(fa / f1, 1e-300));
++}
++
+ int background_w_fld(
+                      struct background * pba,
+                      double a,
+@@ -698,6 +715,29 @@ int background_w_fld(
+   double d2Omega_ede_over_da2 = 0.;
+   double a_eq, Omega_r, Omega_m;
+ 
++  /* Exact Weyl-BD causal-set dark energy mode (triggered when wa_fld < -900, W_c = w0_fld) */
++  if (pba->fluid_equation_of_state == CLP && pba->wa_fld < -900.0) {
++    double Wc = pba->w0_fld;
++    double Om0 = pba->Omega0_b + pba->Omega0_cdm + pba->Omega0_ncdm_tot;
++    double Or0 = pba->Omega0_g + pba->Omega0_ur;
++    if (a <= 1e-9) {
++      *w_fld = -5.0 / 3.0;
++      *dw_over_da_fld = 0.0;
++      *integral_fld = weyl_bd_log_fde(1e-9, Wc, Om0, Or0);
++      return _SUCCESS_;
++    }
++    double eps = 1e-5 * a;
++    double lm = weyl_bd_log_fde(a - eps, Wc, Om0, Or0);
++    double l0 = weyl_bd_log_fde(a,       Wc, Om0, Or0);
++    double lp = weyl_bd_log_fde(a + eps, Wc, Om0, Or0);
++    double dl_da = (lp - lm) / (2.0 * eps);
++    double d2l_da2 = (lp - 2.0 * l0 + lm) / (eps * eps);
++    *w_fld = -1.0 - (a / 3.0) * dl_da;
++    *dw_over_da_fld = -(1.0 / 3.0) * (dl_da + a * d2l_da2);
++    *integral_fld = l0;
++    return _SUCCESS_;
++  }
++
+   /** - first, define the function w(a) */
+   switch (pba->fluid_equation_of_state) {
+   case CLP:

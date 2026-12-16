@@ -5,13 +5,19 @@
 set -euo pipefail
 
 DEST="${1:-./cosmo_data}"
-mkdir -p "$DEST/pantheon" "$DEST/des5yr"
+mkdir -p "$DEST/pantheon" "$DEST/des5yr" "$DEST/union3"
 
 echo "Downloading official Pantheon+ (Brout et al. 2022)..."
 curl -fsSL "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat" \
   -o "$DEST/pantheon/Pantheon+SH0ES.dat"
 curl -fsSL "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES_STAT%2BSYS.cov" \
   -o "$DEST/pantheon/Pantheon+SH0ES_STAT+SYS.cov"
+
+echo "Downloading official Union3 (Rubin et al. 2023)..."
+curl -fsSL "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/Union3/lcparam_full.txt" \
+  -o "$DEST/union3/lcparam_full.txt"
+curl -fsSL "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/Union3/mag_covmat.txt" \
+  -o "$DEST/union3/mag_covmat.txt"
 
 echo "Downloading official DES-SN5YR / DES-Dovekie (recalibrated release)..."
 curl -fsSL "https://raw.githubusercontent.com/des-science/DES-SN5YR/main/4_DISTANCES_COVMAT/DES-Dovekie_HD.csv" \
