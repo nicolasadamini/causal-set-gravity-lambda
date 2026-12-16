@@ -9,3 +9,4 @@ paper/*.fdb_latexmk
 paper/main.pdf
 .DS_Store
 __pycache__/
+cosmo_data/

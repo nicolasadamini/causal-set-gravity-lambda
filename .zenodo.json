@@ -1,0 +1,22 @@
+{
+  "title": "Lorentzian Causal-Set Gravity, Kerr Singularity Resolution, Multi-Probe Weyl-Curvature Dynamic Dark Energy, and 4D Kleitman-Rothschild Scaling",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Adamini, Nicolas",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Standalone C99 benchmark suite and preprint investigating Lorentzian causal-set gravity, Planck-scale Kerr bounce dynamics, a zero-knob Weyl-curvature-coupled Benincasa-Dowker dynamic dark energy mechanism tested against DESI DR2 BAO, Planck 2018 CMB, full-covariance Pantheon+ and DES-Dovekie supernovae, and SDSS/eBOSS growth data, alongside multicore 4D Lorentzian Kleitman-Rothschild path-integral scaling up to N=64.",
+  "keywords": [
+    "Causal Set Theory",
+    "Quantum Gravity",
+    "Dark Energy",
+    "DESI DR2",
+    "Benincasa-Dowker Action",
+    "Cosmology"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

@@ -6,7 +6,7 @@
 
 ## Overview
 
-This repository provides the manuscript and complete, dependency-free 9-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation and an exact 16-point **DESI DR2 + Planck 2018** likelihood fit), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
+This repository provides the manuscript and complete, dependency-free 10-benchmark C99 / Python 3 reproduction suite investigating three core gravitational and cosmological challenges in 4D Causal Set Theory: the CMB-versus-today squeeze on Everpresent $\Lambda$ (with a first-principles Weyl curvature derivation, exact **DESI DR2 + Planck 2018** fits, and a full-covariance **Pantheon+ 1,590 SNe / DES-Dovekie 1,820 SNe + SDSS/eBOSS $f\sigma_8$ + $S_8$ / ISW** MCMC confrontation), real-time Lorentzian phase cancellation of Kleitman–Rothschild (KR) 3-layer dust, and 3+1D rotating Kerr black hole geometry and horizon entropy.
 
 ### Key Verified Results
 
@@ -21,19 +21,21 @@ This repository provides the manuscript and complete, dependency-free 9-benchmar
 | **Rotating Kerr Dou–Sorkin Entropy** | `src/kerr_horizon_entropy_v3.c` | Exact horizon molecules track the 40% area contraction of spinning Kerr black holes ($\chi = 0 \to 0.98$ at fixed $M$), matching $S = A/(4\ell_P^2)$ at natural $\ell_{\mathrm{CS}}/\ell_P = 0.32\text{–}0.56$. |
 | **Observational & Lab Scorecard** | `src/exp5_signatures.py` | Spin-dependent Kerr GW echo ratios ($r_-/r_+$), cold-atom swerving bounds ($k_{\mathrm{swerve}} < 3.54\times 10^{-47}\text{ GeV}^3$), and tabletop BMV entanglement ($S = 2.024 > 2$). |
 | **Multi-Core 4D Lorentzian Scaling ($N=10\text{–}64$)** | `src/lorentzian_kr_scaling_multicore.c` | 8-core audit ($>3\text{M}$ posets): smeared ($\varepsilon=0.25$) unrestricted suppression accelerates to `12.5x` (`0.0798` at $N=22$, $\mathrm{Var}_{\mathrm{KR}} \sim N^{3.04}$); discovers the **unsmeared $N \approx 42$ turnover** ($m_{\mathrm{KR}} = N/8 > 3$) proving continuum smearing is structurally essential, while showing Gaussian variance alone cannot beat $0.173\,N^2$ KR entropy at $N \to \infty$. |
+| **Multi-Probe Full-Cov SNe + Growth MCMC** | `src/multiprobe_boltzmann_weyl_bd.c` | Unbinned full `STAT+SYS` covariance confrontation across **Pantheon+ (1,590 SNe)**, **DES-Dovekie (1,820 SNe)**, **DESI DR2**, **Planck 2018**, and **eBOSS DR16 $f\sigma_8$**: rules out naive $\mathcal{W}_c = 1$ ($\Delta\chi^2 > +41$); **1-Param Saturated Weyl-BD** ($k=4$, zero phantom fields, self-consistent ODE fixed point) converges across both SN compilations to **$\mathcal{W}_c \approx 0.10 \pm 0.06$**, beats $\Lambda$CDM on AIC ($\Delta\mathrm{AIC} = -1.82$ Pantheon+, **$-4.11$ DES-Dovekie**), outperforms 5-param CPL on BIC (`+1.41` vs `+3.90` DES-Dovekie; `+3.56` vs `+6.88` Pantheon+), keeps $H_0 = 67.4$, $S_8 = 0.811$ ($2\sigma$ below CPL), and ISW within $4\%$ of $\Lambda$CDM! |
 
 ## Quickstart Reproduction
 
 Requirements: any C99 compiler (`cc`, `clang`, or `gcc`) and `python3` (standard library only, zero `pip` packages).
 
 ```bash
+./scripts/fetch_sn_data.sh   # Optional: downloads official Pantheon+ (1590 SNe) & DES-Dovekie (1820 SNe) covariances
 ./reproduce.sh
 ```
 
 Or via `Makefile`:
 
 ```bash
-make reproduce   # Compile and run all 9 benchmarks, writing logs to results/
+make reproduce   # Compile and run all 10 benchmarks, writing logs to results/
 make pdf         # Rebuild paper/causal-set-gravity-lambda.pdf via xelatex
 ```
 
