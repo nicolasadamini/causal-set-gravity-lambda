@@ -1,0 +1,41 @@
+ACTION #30 (SEAM #2A): REAL-TIME LORENTZIAN exp(i S / hbar) CAUSAL-SET PATH INTEGRAL
+
+====================================================================================================
+PART 30A: EXACT EXHAUSTIVE LORENTZIAN SUM OVER ALL 130,023 LABELED POSETS ON N = 6 (ZERO MC ERROR!)
+====================================================================================================
+Exact labeled poset count enumerated on N = 6: 130023  (OEIS A001035 exact = 130,023!)
+
+Exact combinatorial partition of all 130023 labeled posets on N = 6:
+  Class 0 (Flat/2-layer, L<=2):  11643 ( 8.95%)
+  Class 1 (KR-like,      L=3 ):  65700 (50.53%)  <-- Entropic majority!
+  Class 2 (Manifold,     L>=4):  52680 (40.52%)
+
+Exact Lorentzian Path Integral Z_Lor = sum_C exp((i - 0.08) * beta_L * S_SW[C]):
+  beta_L |   Coh(L<=2) | Coh(KR L=3) | Coh(Mfd>=4) |   Re<Lmax> |   Re<d_MM> |  Mfd/KR Coh
+  --------------------------------------------------------------------------------------
+    0.00 |     1.00000 |     1.00000 |     1.00000 |     3.3959 |     1.9040 |       1.00x
+    0.15 |     0.70202 |     0.17931 |     0.01639 |     2.7352 |     2.3027 |       0.09x
+    0.30 |     0.40966 |     0.04625 |     0.06346 |     2.3215 |     2.3521 |       1.37x
+    0.50 |     0.19438 |     0.03965 |     0.00487 |     2.3704 |     2.6288 |       0.12x
+    0.80 |     0.07733 |     0.01426 |     0.00478 |     2.5359 |     2.6841 |       0.34x
+    1.20 |     0.03110 |     0.00226 |     0.00097 |     1.6735 |     4.0746 |       0.43x
+
+====================================================================================================
+PART 30B: LORENTZIAN STATIONARY-PHASE & 1-LINK PHASE-COHERENCE SADDLE TEST (N = 64 & N = 128)
+====================================================================================================
+
+--- N = 64 (hbar_eff = 2.5, ALL valid 1-link Hasse perturbations tested!) ---
+  4D Minkowski [exact]     | S/N =   2.26 | Valid moves = 1273 | <|dS|> =  0.810 | RMS(dS) =  2.504 | Lorentz Coh |<e^{idS}>| = 0.9506
+  3D Minkowski [exact]     | S/N =   4.36 | Valid moves =  633 | <|dS|> =  2.243 | RMS(dS) =  3.545 | Lorentz Coh |<e^{idS}>| = 0.6607
+  2D Minkowski [exact]     | S/N =   7.92 | Valid moves =  295 | <|dS|> =  4.032 | RMS(dS) =  5.564 | Lorentz Coh |<e^{idS}>| = 0.2352
+  Rand 5-Layer [SLAB]      | S/N =  16.09 | Valid moves =  387 | <|dS|> =  7.749 | RMS(dS) = 10.979 | Lorentz Coh |<e^{idS}>| = 0.3272
+  3-Layer KR [CRYSTAL]     | S/N =  22.81 | Valid moves = 1024 | <|dS|> =  4.893 | RMS(dS) =  5.033 | Lorentz Coh |<e^{idS}>| = 0.3213
+
+--- N = 128 (hbar_eff = 2.5, ALL valid 1-link Hasse perturbations tested!) ---
+  4D Minkowski [exact]     | S/N =   2.71 | Valid moves = 3073 | <|dS|> =  1.382 | RMS(dS) =  2.733 | Lorentz Coh |<e^{idS}>| = 0.8034
+  3D Minkowski [exact]     | S/N =   4.89 | Valid moves = 1908 | <|dS|> =  2.342 | RMS(dS) =  4.061 | Lorentz Coh |<e^{idS}>| = 0.6112
+  2D Minkowski [exact]     | S/N =   6.94 | Valid moves =  686 | <|dS|> =  3.051 | RMS(dS) =  4.149 | Lorentz Coh |<e^{idS}>| = 0.3942
+  Rand 5-Layer [SLAB]      | S/N =  35.56 | Valid moves = 1345 | <|dS|> =  9.930 | RMS(dS) = 14.002 | Lorentz Coh |<e^{idS}>| = 0.1784
+  3-Layer KR [CRYSTAL]     | S/N =  61.19 | Valid moves = 4096 | <|dS|> =  2.860 | RMS(dS) =  3.642 | Lorentz Coh |<e^{idS}>| = 0.3640
+
+Total Action #30 runtime: 0.66 s

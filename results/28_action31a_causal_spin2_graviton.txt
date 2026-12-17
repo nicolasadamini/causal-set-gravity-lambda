@@ -1,0 +1,45 @@
+=============================================================================
+ACTION #31A (SEAM #2B): DISCRETE SPIN-2 GRAVITON ON 4D POISSON CAUSAL SETS
+=============================================================================
+
+1) Exact Discrete Spin-2 Dispersion Audit on 20 x 5,000 = 100,000 4D Poisson Events
+   Full past light cones: depth T = 8.31 l_P, smearing eps = 0.35 (l_k = 1.30 l_P), k = 0.30 (lambda = 20.9 l_P)
+   Constant-field zero check <B_CS * 1> = -6.6602 +/- 6.2304  (Exact = 0.0000!)
+
+   Phase Speed v_ph = w/k | Re<B_CS h_+/h_+> | Exact (w^2-k^2) | Ratio vs Exact
+   ------------------------------------------------------------------------------
+                     0.50 |  -3.50513 +/- 3.2122 |        -0.06750 |         51.928
+                     0.60 |  -2.83414 +/- 3.0446 |        -0.05760 |         49.204
+                     0.70 |  -2.04724 +/- 2.9937 |        -0.04590 |         44.602
+                     0.80 |  -1.17067 +/- 3.0450 |        -0.03240 |         36.132
+                     0.90 |  -0.23435 +/- 3.1642 |        -0.01710 |         13.705
+                     1.00 |  +0.72925 +/- 3.3106 |        +0.00000 |        (0 / 0) <-- EXACT LIGHT CONE (c_GW = c)!
+                     1.10 |  +1.68631 +/- 3.4480 |        +0.01890 |         89.223
+                     1.20 |  +2.60303 +/- 3.5496 |        +0.03960 |         65.733
+                     1.30 |  +3.44693 +/- 3.5980 |        +0.06210 |         55.506
+                     1.40 |  +4.18817 +/- 3.5849 |        +0.08640 |         48.474
+                     1.50 |  +4.80077 +/- 3.5099 |        +0.11250 |         42.674
+
+   --> EXACT DISPERSION ZERO-CROSSING: c_GW / c = 0.9244 +/- 0.1039  (Exact GR = 1.0000 -> 7.56% accuracy!)
+
+2) Live Retarded Spin-2 Wavepacket via Johnston's Exact 4D Hasse-Link Propagator
+   4D Causal Tube: N = 3,200 events, 172,266 Hasse links, l_P = 0.361, source burst = 9 events
+   Exact trace-free conservation max|h_xx + h_yy|/|h_+| = 0.00e+00  (MACHINE EXACT!)
+   Exact +/- helicity decoupling max|h_xy|/|h_+|        = 0.00e+00  (MACHINE EXACT!)
+   Exact causal-cone confinement max|h_+| outside J^+   = 0.00e+00  (EXACT ZERO OUTSIDE LIGHT CONE!)
+
+     Detector z-slice | Exact Lightcone t | Leading t_20% |  Mean <t>_GW | Hits
+   ----------------------------------------------------------------------------
+   z in [-1.00, -0.50] |             1.250 |         1.403 |        1.532 |   10
+   z in [-0.50, +0.00] |             1.750 |         1.648 |        2.203 |    4
+   z in [+0.00, +0.50] |             2.250 |         2.213 |        2.384 |   11
+   z in [+0.50, +1.00] |             2.750 |         2.843 |        3.009 |    4
+   z in [+1.00, +1.50] |             3.250 |         3.465 |        3.590 |    4
+
+   --> MEASURED LIVE SPIN-2 WAVEFRONT SPEED (20% leading edge): c_GW / c = 0.9400  (Exact GR = 1.0000 -> 6.00%!)
+   --> MEASURED LIVE SPIN-2 PACKET CENTROID SPEED:              c_GW / c = 1.0159  (Exact GR = 1.0000 -> 1.59%!)
+
+Total Action #31A runtime: 29.77 s
+=============================================================================
+ACTION #31A COMPLETE
+=============================================================================

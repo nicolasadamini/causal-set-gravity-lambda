@@ -1,0 +1,80 @@
+=============================================================================
+ACTION #29 (SEAM #4): UNIMODULAR CAUSAL-SET LAMBDA, BBN/CMB MC & BIG BANG
+=============================================================================
+
+=============================================================================
+PART 29A: UNIMODULAR CAUSAL-SET PROTECTION ACROSS UV, PS, EW & QCD TRANSITIONS
+=============================================================================
+1) Exact Canonical Fixed-N Causal-Set Unimodular Cancellation of Constant Vacuum Energy:
+   UV Planck vacuum shift    Delta V_Pl  ~ M_Pl^4  = 2.22e+76 GeV^4 (8.9e+122x rho_L0)
+   Pati-Salam breaking shift Delta V_PS  ~ M_PS^4  = 1.08e+55 GeV^4 (4.3e+101x rho_L0)
+   In fixed-N causal-set gravity (V_4 = N l_P^4 fixed), constant V_vac adds V_vac * N l_P^4
+   identically to EVERY causal set -> cancels 100.000% from P(C_2)/P(C_1) = exp(-beta (S_2 - S_1))!
+
+2) Time-Dependent Phase-Transition Vacuum Steps vs Thermal Radiation Bath (IR Unimodular Boundary V_eff(T=0)=0):
+   Transition               |  T_c (GeV) | Delta V (GeV^4) |   rho_rad(T_c) | dV / rho_rad | Status
+   --------------------------------------------------------------------------------------------------
+   Sp(4) HC Confinement     |   2000.000 |       8.000e+11 |      7.106e+14 |        0.11% | SAFE (subdominant!)
+   Electroweak Crossover    |    159.500 |       1.189e+08 |      2.273e+10 |        0.52% | SAFE (subdominant!)
+   QCD Chiral Crossover     |      0.155 |       7.412e-04 |      9.732e-03 |        7.62% | SAFE (subdominant!)
+   --> HONEST UNIMODULAR CAVEAT: Fixed-N unimodular gravity AUTOMATICALLY removes UV radiative
+       sensitivity (M_Pl^4 cancels identically!), AND all 3 low-energy phase transitions remain
+       safely subdominant to radiation (< 8%), leaving zero catastrophic re-inflation. However,
+       fixing the single unimodular IR constant to cancel V_vac(T=0) still requires an IR
+       selection rule (provided by Sorkin's scale-free <Lambda> = 0 fluctuation law below!).
+
+=============================================================================
+PART 29B: 1,000-UNIVERSE MC — BARE SORKIN VS WEYL-BD DAMPED EVERPRESENT LAMBDA
+=============================================================================
+  [1) Bare Sorkin Walk (alpha_S=0.65)      ]
+    Recollapsed: 99.9% | Pass BBN (<4%):   0.0% | Pass CMB (<2.5%):   0.0% | Today Om_L in [0.55,0.80]:   0.1%
+    --> JOINT SURVIVAL (BBN + CMB + Realistic Today's Dark Energy):   0.0%!
+
+  [2) Bare Sorkin Walk (alpha_S=0.15)      ]
+    Recollapsed:  0.0% | Pass BBN (<4%):   0.0% | Pass CMB (<2.5%):   0.0% | Today Om_L in [0.55,0.80]:   0.0%
+    --> JOINT SURVIVAL (BBN + CMB + Realistic Today's Dark Energy):   0.0%!
+
+  [3) Weyl-BD Trace-Damped (alpha_S=0.65)  ]
+    Recollapsed: 36.1% | Pass BBN (<4%):  61.6% | Pass CMB (<2.5%):   0.0% | Today Om_L in [0.55,0.80]:   7.3%
+    --> JOINT SURVIVAL (BBN + CMB + Realistic Today's Dark Energy):   0.0%!
+
+  [4) Weyl-BD Trace-Damped (alpha_S=0.80)  ]
+    Recollapsed: 50.9% | Pass BBN (<4%):  48.5% | Pass CMB (<2.5%):   0.0% | Today Om_L in [0.55,0.80]:   6.7%
+    --> JOINT SURVIVAL (BBN + CMB + Realistic Today's Dark Energy):   0.0%!
+
+  [5) Global-Volume Unimodular + Weyl-BD  ]
+    Recollapsed:  0.0% | Pass BBN (<4%): 100.0% | Pass CMB (<2.5%): 100.0% | Today Om_L in [0.55,0.80]:  49.8%
+    --> JOINT SURVIVAL (BBN + CMB + Realistic Today's Dark Energy):  49.8%!
+
+  --> SHARP SCIENTIFIC LESSON FROM PART 29B:
+      Epoch-by-epoch H^2(z) Sorkin random walks FAIL CMB (0% survival — even trace-damped, because
+      z_CMB = 1100 < z_eq = 3400 is already 75% matter-dominated!). ONLY the Global-Volume Fixed-N
+      Unimodular fluctuation (rho_L ~ O(1)/sqrt(V_4(t_0)) modulated by Action #11's Weyl-BD scalar)
+      clears BBN (100%) + CMB (100%) + realistic Omega_L0 simultaneously!
+
+=============================================================================
+PART 29C: LOW-ENTROPY BIG BANG SELECTION — EXACT FREE ENERGY F_KR - F_4D
+=============================================================================
+Exact Kleitman-Rothschild entropy coefficient: s_KR = (ln 2)/4 = 0.17329 * N^2
+Measured Starobinsky-RG KR energy coefficient: c_KR = 0.3500 * N^2  (from Action #14/#21/#23!)
+Exact N-independent critical coupling:         beta_c = s_KR / c_KR = 0.4951
+At our physical coupling beta = 1.40 (2.83x above beta_c):
+  Free-energy dominance: F_KR(N) - F_4D(N) = +0.3167 * N^2  (4D MANIFOLD GLOBALLY DOMINATES!)
+
+   Spacetime Atoms N |   (F_KR - F_4D) | Boltzmann Suppression P(KR)/P(4D)
+  ------------------------------------------------------------------------
+                  64 |          1297.3 | 10^(-563.4)
+                 128 |          5189.0 | 10^(-2,253.6)
+                 256 |         20756.1 | 10^(-9,014.3)
+                1000 |        316713.2 | 10^(-137,546.8)
+               10000 |      31671320.5 | 10^(-13,754,679.7)
+
+  --> LOW-ENTROPY BIG BANG VERDICT:
+      Above beta_c = 0.495, the super-extensive O(N^2) Benincasa-Dowker R^2 + Conformal-RG
+      energy barrier overwhelms Kleitman-Rothschild entropy at EVERY N -> infinity!
+      Thus the canonical ground state of a newborn Planck-scale causal set (N ~ 10^2 - 10^4)
+      is ALREADY a smooth 4D Starobinsky-Weyl manifold (NOT a KR crystal!), which then
+      naturally inflates N -> 10^244 via the R^2/(6 M_S^2) Starobinsky scalaron potential!
+=============================================================================
+ACTION #29 (SEAM #4) COMPLETE
+=============================================================================

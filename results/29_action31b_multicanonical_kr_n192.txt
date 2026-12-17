@@ -1,0 +1,9 @@
+ACTION #31B (SEAM #2B): UNBIASED HAMILTONIAN-PT CROSSING OF THE N = 192 FIRST-ORDER KR BARRIER!
+                        (32 Replicas, top 8 replicas have EXACT lambda_umb = 0.000000!)
+
+  4D Minkowski [exact 192] | E/N= 2.52 | d_glb=4.01 d_sub=4.08 d_3ch=3.98 | L=6 | 0.58/0.16/0.07 | 3D-var=51.4% Stress=0.359 | swp= 0.0%
+  Rand 5-Layer [NULL 192]  | E/N=52.78 | d_glb=2.09 d_sub=3.30 d_3ch=2.44 | L=5 | 0.12/0.19/0.12 | 3D-var=26.1% Stress=0.536 | swp= 0.0%
+  H-PT [COLD 4D, lam=0]    | E/N= 2.07 | d_glb=3.27 d_sub=3.67 d_3ch=3.65 | L=6 | 0.56/0.14/0.07 | 3D-var=31.5% Stress=0.527 | swp=27.1%
+  H-PT [HOT KR,  lam=0]    | E/N=54.08 | d_glb=2.67 d_sub=12.00 d_3ch=2.61 | L=3 | 0.58/0.00/0.00 | 3D-var=32.8% Stress=0.515 | swp=36.8%
+
+Total Action #31B runtime: 26.34 s

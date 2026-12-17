@@ -63,9 +63,53 @@ echo "=== [13/14] Pure-Poset 4D PG Dou-Sorkin Area Law & Curved Geodesics ==="
 "$CC" -O3 "$ROOT/src/causal_set_bh_geodesics.c" -lm -o "$ROOT/bin/causal_set_bh_geodesics"
 "$ROOT/bin/causal_set_bh_geodesics" | tee "$ROOT/results/16_causal_set_bh_geodesics.txt"
 
-echo "=== [14/14] 4D Starobinsky-Weyl R+R^2 24-Replica Parallel Tempering (N=32..128) ==="
+echo "=== [14/24] 4D Starobinsky-Weyl R+R^2 24-Replica Parallel Tempering (N=32..128) ==="
 "$CC" -O3 "$ROOT/src/action14_final_proof.c" -lm -o "$ROOT/bin/action14_final_proof"
 "$ROOT/bin/action14_final_proof" | tee "$ROOT/results/19_action14_4d_starobinsky_weyl_pt.txt"
 
-echo "=== ALL 14 STANDALONE BENCHMARKS COMPLETED SUCCESSFULLY ==="
+# Detect OpenMP flags cleanly on macOS (Homebrew libomp) vs Linux/GCC
+OMP_FLAGS="-fopenmp"
+if [ "$(uname -s)" = "Darwin" ] && [ -d "/opt/homebrew/opt/libomp" ]; then
+  OMP_FLAGS="-Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp"
+fi
+
+echo "=== [15/24] Scale-Invariant Conformal-RG 4D Causal-Set PT ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action16_rg_scale_pt.c" -lm -o "$ROOT/bin/action16_rg_scale_pt"
+"$ROOT/bin/action16_rg_scale_pt" | tee "$ROOT/results/20_action16_rg_scale_pt.txt"
+
+echo "=== [16/24] N=64..256 Metric Audit (16-Replica PT) ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action17_n256_metric.c" -lm -o "$ROOT/bin/action17_n256_metric"
+"$ROOT/bin/action17_n256_metric" | tee "$ROOT/results/21_action17_n256_metric.txt"
+
+echo "=== [17/24] Pair-Weighted Conformal-RG & Weyl Shear A/B Metric Audit ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action19_weyl_shear_metric.c" -lm -o "$ROOT/bin/action19_weyl_shear_metric"
+"$ROOT/bin/action19_weyl_shear_metric" | tee "$ROOT/results/22_action19_weyl_shear_metric.txt"
+
+echo "=== [18/24] Pure 2-Term Zero-Target Pair-Weighted Conformal-RG (N=64..256, d_eff=4.00) ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action21_pw_rg_n256.c" -lm -o "$ROOT/bin/action21_pw_rg_n256"
+"$ROOT/bin/action21_pw_rg_n256" | tee "$ROOT/results/23_action21_pw_rg_n256.txt"
+
+echo "=== [19/24] Independent-Seed N=192/256 Reproduction & First-Order KR Barrier Audit ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action23_hotkr_melt_n256.c" -lm -o "$ROOT/bin/action23_hotkr_melt_n256"
+"$ROOT/bin/action23_hotkr_melt_n256" | tee "$ROOT/results/24_action23_hotkr_melt_n256.txt"
+
+echo "=== [20/24] Zero-Potential Dynamical Hasse-Action Attraction (Seam #1) ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action26_dynamical_backreaction.c" -lm -o "$ROOT/bin/action26_dynamical_backreaction"
+"$ROOT/bin/action26_dynamical_backreaction" | tee "$ROOT/results/25_action26_dynamical_backreaction.txt"
+
+echo "=== [21/24] Unimodular Fixed-N Lambda Cancellation & Low-Entropy 4D Big Bang (Seam #4) ==="
+"$PYTHON" "$ROOT/src/action29_unimodular_lambda_seam4.py" | tee "$ROOT/results/26_action29_unimodular_lambda_seam4.txt"
+
+echo "=== [22/24] Real-Time Lorentzian exp(iS/hbar) Path Integral & 4D Saddle Selection (Seam #2A) ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action30_lorentzian_path_integral.c" -lm -o "$ROOT/bin/action30_lorentzian_path_integral"
+"$ROOT/bin/action30_lorentzian_path_integral" | tee "$ROOT/results/27_action30_lorentzian_path_integral.txt"
+
+echo "=== [23/24] Live Discrete Spin-2 Graviton Propagation on 4D Poisson Causal Sets (Seam #2B) ==="
+"$PYTHON" "$ROOT/src/action31a_causal_spin2_graviton.py" | tee "$ROOT/results/28_action31a_causal_spin2_graviton.txt"
+
+echo "=== [24/24] 32-Replica Hamiltonian-PT Audit of N=192 First-Order KR Barrier (Seam #2B) ==="
+"$CC" -O3 $OMP_FLAGS "$ROOT/src/action31b_multicanonical_kr_n192.c" -lm -o "$ROOT/bin/action31b_multicanonical_kr_n192"
+"$ROOT/bin/action31b_multicanonical_kr_n192" | tee "$ROOT/results/29_action31b_multicanonical_kr_n192.txt"
+
+echo "=== ALL 24 STANDALONE BENCHMARKS COMPLETED SUCCESSFULLY ==="
 echo "(For CLASS v3.4.5 & Cobaya 3.6.2 full Boltzmann MCMC, run ./scripts/run_class_weyl_bd.sh and ./scripts/run_cobaya_batch.sh)"

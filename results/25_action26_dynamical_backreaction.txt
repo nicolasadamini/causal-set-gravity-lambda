@@ -1,0 +1,28 @@
+ACTION #26 (SEAM #1 DEEP CLOSURE): PURE DYNAMICAL HASSE-ACTION BACKREACTION & 2-DEFECT FORCE
+            N = 128, 16-Replica PT, 6 Independent Seeds/Point (ZERO 1/r potential put in!)
+
+=== TEST 26A: SINGLE PINNED DEFECT HALO (SPONTANEOUS AMBIENT CURVATURE & LINK REACTION) ===
+  Configuration              |   E_tot |    S_BD |   R_core |    R_mid |    R_far |  deg_c/f |  swp%
+  -----------------------------------------------------------------------------------------------
+  Staro-RG (c_EH=0) [VAC  ]  |  261.62 |  +81.75 |   +1.188 |   +0.705 |   +0.441 |    2.456 | 29.3%
+  Staro-RG (c_EH=0) [1-DEF]  |  267.62 |  +95.99 |   +1.182 |   +0.727 |   +0.422 |    2.701 | 34.4%
+  EH+Staro (c_EH=-0.25) [VAC  ] |  240.61 |  +83.41 |   +1.188 |   +0.727 |   +0.469 |    2.315 | 29.4%
+  EH+Staro (c_EH=-0.25) [1-DEF] |  240.97 |  +95.76 |   +1.022 |   +0.729 |   +0.471 |    2.384 | 32.6%
+
+=== TEST 26B: BOUNDARY-FREE ISO-RADIUS 2-DEFECT FORCE E(d) (r_ring=0.32, 10 PAIRED SEEDS!) ===
+
+  Action: Staro-RG (c_EH=0)
+  Defect Separation  |  <E_tot> +/- SEM | Delta E vs FAR |     t-stat |  swp%
+  ------------------------------------------------------------------------
+  CLOSE (d=0.166)    |  248.19 +/- 5.57 |  -14.14 +/- 4.26 |     -3.32 | 34.0%
+  MID   (d=0.453)    |  266.11 +/- 3.27 |   +3.78 +/- 4.74 |     +0.80 | 36.1%
+  FAR   (d=0.640)    |  262.33 +/- 5.35 |   +0.00 +/- 0.00 |     +0.00 | 35.7%
+
+  Action: EH+Staro (c_EH=-0.25)
+  Defect Separation  |  <E_tot> +/- SEM | Delta E vs FAR |     t-stat |  swp%
+  ------------------------------------------------------------------------
+  CLOSE (d=0.166)    |  225.70 +/- 4.55 |  -17.61 +/- 5.70 |     -3.09 | 33.9%
+  MID   (d=0.453)    |  242.34 +/- 4.30 |   -0.97 +/- 4.97 |     -0.20 | 33.8%
+  FAR   (d=0.640)    |  243.32 +/- 4.34 |   +0.00 +/- 0.00 |     +0.00 | 34.1%
+
+Total Action #26 runtime: 21.07 s
