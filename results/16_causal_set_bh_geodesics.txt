@@ -1,0 +1,87 @@
+Action #9 running with OpenMP (6 threads)
+
+=========================================================================
+TEST 9A: Curved sqrt(-g) Proper-Volume 4D Causal-Set Geodesics
+         (Fixing Action #7B null on transverse light & timelike bending)
+=========================================================================
+Setup: L = 2.60, b = 1.20, GM = 0.080 (GM/b = 0.0667), v_tl = 0.72, N = 18000, seeds = 24
+EXACT nonlinear continuum GR vs Newton targets (midpoint window |x| <= 0.30*L):
+  Timelike arch delta_y:  Newton = +0.1744,  GR = +0.2236  (exact GR/Newt = 1.2822)
+  Null arch delta_y:      Newton = +0.1074,  GR = +0.1778  (exact GR/Newt = 1.6559)
+  Shapiro delay delta_t:  Newton = +0.2558,  GR = +0.4866  (exact GR/Newt = 1.9022)
+
+  Flat Minkowski           | <L_max>=25.42 | <y_mid_tl>=+0.0144 +/- 0.0550 | <t_null>=6.4103 +/- 0.0625 | <y_mid_null>=+0.0180 +/- 0.0552
+  Newtonian (g00)          | <L_max>=22.79 | <y_mid_tl>=+0.2309 +/- 0.0448 | <t_null>=6.7383 +/- 0.0513 | <y_mid_null>=+0.1368 +/- 0.0563
+  Full GR (Schwarzschild)  | <L_max>=20.17 | <y_mid_tl>=+0.2073 +/- 0.0440 | <t_null>=6.9726 +/- 0.0415 | <y_mid_null>=+0.0677 +/- 0.0525
+
+--- TEST 9A DIFFERENTIAL RESULTS (vs Flat Control) ---
+1) Timelike Geodesic Transverse Arch (longest chain in curved sqrt(-g) poset):
+   Newton: +0.2164 +/- 0.0709  (exact +0.1744, SNR = 3.1 sigma)
+   FullGR: +0.1929 +/- 0.0704  (exact +0.2236, ratio obs/exact = 0.862, SNR = 2.7 sigma)
+   GR/Newton ratio = 0.891  (exact continuum = 1.282)
+2) Null Geodesic Transverse Arch (earliest causal frontier J^+(p)):
+   Newton: +0.1188 +/- 0.0788  (exact +0.1074, SNR = 1.5 sigma)
+   FullGR: +0.0497 +/- 0.0761  (exact +0.1778, ratio obs/exact = 0.280, SNR = 0.7 sigma)
+   GR/Newton ratio = 0.419  (exact continuum = 1.656)
+3) Null Shapiro Arrival Delay:
+   Newton: +0.3280 +/- 0.0808  (exact +0.2558, SNR = 4.1 sigma)
+   FullGR: +0.5623 +/- 0.0750  (exact +0.4866, ratio obs/exact = 1.156, SNR = 7.5 sigma)
+   GR/Newton ratio = 1.714  (exact continuum = 1.902)
+
+=========================================================================
+TEST 9B-1: Pure-Poset 4D Schwarzschild Event Horizon Trapping (PG exact)
+=========================================================================
+Horizon radius r_s = 2GM = 1.00 (N = 18000 pure PG events, escape threshold r >= 2.05):
+  Radial bin [r/r_s]     | Events | Escaped | P_escape
+  [0.30, 0.50)           |     14 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.50, 0.70)           |     34 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.70, 0.85)           |     43 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.85, 0.95)           |     60 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.95, 1.00)           |     26 |       0 |  0.0000 <-- INSIDE HORIZON
+  [1.00, 1.05)           |     28 |       0 |  0.0000     outside
+  [1.05, 1.15)           |     76 |       0 |  0.0000     outside
+  [1.15, 1.30)           |    132 |       0 |  0.0000     outside
+  [1.30, 1.50)           |    202 |       0 |  0.0000     outside
+  [1.50, 1.75)           |    369 |       0 |  0.0000     outside
+  [1.75, 2.00)           |    468 |       0 |  0.0000     outside
+  [2.00, 2.05)           |    102 |       5 |  0.0490     outside
+  TOTAL INSIDE r < r_s: 0 / 181 escaped (exact horizon trapping = 100.0000%)
+
+=========================================================================
+TEST 9B-2: Dou-Sorkin Causal-Link Bekenstein-Hawking Area Law (4D PG)
+=========================================================================
+Part A: Spatial Radius Scaling at fixed Planck density rho = 2500 (l_P = 0.1414, 12 seeds each):
+   r_s   |  Area A=4pi*r^2  |   A / l_P^2   |   <N_DS> +/- err   |  N_DS / (A/l_P^2)
+   0.75  |        7.069     |      353.43   |  18117.7 +/- 238.6 |     51.26251
+   1.00  |       12.566     |      628.32   |  32216.7 +/- 428.1 |     51.27442
+   1.30  |       21.237     |     1061.86   |  55153.9 +/- 343.6 |     51.94094
+   1.65  |       34.212     |     1710.60   |  89558.0 +/- 461.3 |     52.35482
+   2.00  |       50.265     |     2513.27   | 130655.2 +/- 747.6 |     51.98604
+  --> Fitted Area-Law Exponent: N_DS ~ r_s^(2.0203)  (EXACT Area Law = 2.0000, Volume Law = 3.0000)
+
+Part B: Planck-Scale Density Scaling at fixed r_s = 1.25 (12 seeds each):
+    rho   |    l_P    |   A / l_P^2   |   <N_DS> +/- err   |  N_DS / (A/l_P^2)
+     1000 |  0.17783  |      620.91   |  32178.4 +/- 245.7 |     51.82446
+     2000 |  0.14953  |      878.10   |  45795.2 +/- 339.2 |     52.15255
+     4000 |  0.12574  |     1241.82   |  63874.8 +/- 743.6 |     51.43625
+     8000 |  0.10574  |     1756.20   |  90170.8 +/- 453.2 |     51.34413
+  --> Fitted Planck-Scale Exponent: N_DS ~ rho^(0.4940)  (EXACT 4D Area/l_P^2 = 0.5000, 4-Volume = 1.0000)
+
+=========================================================================
+TEST 9C: Non-Local Smeared 4D BDG Action & Worldline Coupling (N = 64)
+         (Testing escape from Glaser-O'Connor-Surya crystalline phase)
+=========================================================================
+Target 4D Minkowski Diamond (N=64): R = 0.0500, d_MM = 4.00, L_max ~ 6.5
+
+  Configuration                |  <S_BD>  |   <R>   |  <d_MM>  | <L_max> |  <N_0>
+  KR Entropy Limit (beta=0)    |  -670.85 |  0.2862 |    1.82  |    3.22 |  514.6
+  Unsmeared BD (eps=1.0, b=0.5) | +2254.88 |  0.2541 |    1.98  |    4.00 |  321.8
+  Unsmeared BD (eps=1.0, b=1.0) | +2350.35 |  0.1958 |    2.32  |    5.00 |  207.8
+  Smeared BDG (eps=0.35, b=1.0) |  +108.32 |  0.3023 |    1.74  |    4.09 |  282.7
+  Smeared BDG (eps=0.35, b=2.5) |  +137.08 |  0.3082 |    1.72  |    4.03 |  256.6
+  Smeared BDG (eps=0.20, b=3.0) |   +19.58 |  0.3192 |    1.67  |    5.37 |  327.8
+  Smeared BDG (eps=0.20, b=6.0) |   +30.42 |  0.3063 |    1.73  |    5.00 |  264.5
+  BDG(0.20,b=3) + Worldline    |   +17.78 |  0.2964 |    1.77  |    5.94 |  330.0
+  BDG(0.20,b=6) + Worldline    |   +27.82 |  0.3269 |    1.64  |    5.58 |  286.5
+
+Total Action #9 runtime: 246.95 s

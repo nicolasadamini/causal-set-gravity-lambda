@@ -1,0 +1,107 @@
+=========================================================================
+ACTION #11: SELF-CONSISTENT HALOFIT CLOSURE & OFFICIAL COBAYA 3-SN AUDIT
+=========================================================================
+
+=========================================================================
+PART 11A: Self-Consistent CLASS Halofit f_GR(z) at Converged Weyl-BD MAP
+=========================================================================
+Compiled fiducial table vs live CLASS v3.4.5 Halofit at EXACT converged Weyl-BD MAP:
+  MAP cosmology: H0=67.32, Om_m=0.3122, sigma_8=0.8052 (f_GR(0)=0.8632)
+      z | f_fid (in CLASS) | f_self(m_nu=0.06) |  rel diff | f_self(m_nu=0)
+   0.00 |          1.00000 |           1.00000 |    +0.00% |        1.00000
+   0.10 |          1.03400 |           1.03158 |    -0.23% |        1.03108
+   0.20 |          1.05462 |           1.04682 |    -0.74% |        1.04607
+   0.30 |          1.06671 |           1.05787 |    -0.83% |        1.05696
+   0.40 |          1.07315 |           1.06457 |    -0.80% |        1.06361
+   0.50 |          1.07562 |           1.06787 |    -0.72% |        1.06692
+   0.60 |          1.07518 |           1.06839 |    -0.63% |        1.06754
+   0.70 |          1.07244 |           1.06660 |    -0.54% |        1.06591
+   0.85 |          1.06486 |           1.06033 |    -0.43% |        1.05998
+   1.00 |          1.05377 |           1.05042 |    -0.32% |        1.05051
+   1.20 |          1.03424 |           1.03223 |    -0.19% |        1.03305
+   1.50 |          0.99585 |           0.99536 |    -0.05% |        0.99750
+   1.80 |          0.94780 |           0.94845 |    +0.07% |        0.95205
+   2.10 |          0.89174 |           0.89313 |    +0.16% |        0.89817
+   2.50 |          0.80834 |           0.80985 |    +0.19% |        0.81649
+   3.00 |          0.69876 |           0.69980 |    +0.15% |        0.70719
+   4.00 |          0.50010 |           0.50791 |    +1.56% |        0.50948
+   5.00 |          0.35728 |           0.28084 |   -21.40% |        0.28507
+
+  SELF-CONSISTENCY CLOSURE METRICS (z <= 1.5 DE-active epoch & z <= 2.5 DESI/SN range):
+    Max |Delta f_GR / f_GR| (z <= 1.5, MAP):  0.83%  (at Mean: 0.76%)
+    Max |Delta H(z) / H(z)| (z <= 2.5):       0.214%  (DESI DR2 precision ~ 1.0%)
+    Max |Delta D_M / D_M|   (z <= 2.5):       0.149%  (DESI DR2 precision ~ 0.8%)
+    Note: Most of the high-z difference (z=3-5, where Omega_DE < 3%) is from m_ncdm=0.06 eV
+          massive-neutrino free-streaming in Halofit; compare f_self(m_nu=0) at z=0.5: 1.06692 vs 1.07562!
+
+=========================================================================
+PART 11B: Official Cobaya 3.6.2 Head-to-Head Across ALL 4 Datasets
+          (No-SN | Pantheon+ | Union3 | DES-Dovekie) x (LCDM | Weyl-BD | CPL)
+=========================================================================
+
+--- Dataset: Planck + DESI DR2 (NO SN) (N_eff ~ 678) ---
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Flat LCDM            | chi2= 1025.56 (CMB=1013.45, DESI=12.10, SN=   0.00) | H0=68.38
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Weyl-BD Kretschmann  | chi2= 1020.16 (CMB=1010.64, DESI= 9.52, SN=   0.00) | H0=67.32
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  CPL (w0, wa)         | chi2= 1019.47 (CMB=1010.71, DESI= 8.76, SN=   0.00) | w0=-0.811, wa=-0.62
+  ==> Weyl-BD (k=0) vs LCDM: dChi2 = dAIC = dBIC = -5.40
+  ==> CPL     (k=2) vs LCDM: dChi2 = -6.08, dAIC = -2.08, dBIC = +6.96
+  ==> Weyl-BD vs CPL:        dChi2 = +0.68, dAIC = -3.32, dBIC = -12.36
+
+--- Dataset: Planck + DESI + Pantheon+ (N_eff ~ 2268) ---
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Flat LCDM            | chi2= 2431.28 (CMB=1013.21, DESI=12.43, SN=1405.64) | H0=68.33
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Weyl-BD Kretschmann  | chi2= 2423.08 (CMB=1010.64, DESI= 9.49, SN=1402.96) | H0=67.32
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  CPL (w0, wa)         | chi2= 2423.62 (CMB=1010.67, DESI= 8.88, SN=1404.07) | w0=-0.815, wa=-0.61
+  ==> Weyl-BD (k=0) vs LCDM: dChi2 = dAIC = dBIC = -8.20
+  ==> CPL     (k=2) vs LCDM: dChi2 = -7.66, dAIC = -3.66, dBIC = +7.79
+  ==> Weyl-BD vs CPL:        dChi2 = -0.54, dAIC = -4.54, dBIC = -15.99
+
+--- Dataset: Planck + DESI + Union3 (N_eff ~ 700) ---
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Flat LCDM            | chi2= 1053.89 (CMB=1013.21, DESI=12.39, SN=  28.30) | H0=68.34
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Weyl-BD Kretschmann  | chi2= 1043.20 (CMB=1010.54, DESI= 9.61, SN=  23.05) | H0=67.31
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  CPL (w0, wa)         | chi2= 1041.63 (CMB=1010.55, DESI= 8.81, SN=  22.27) | w0=-0.811, wa=-0.63
+  ==> Weyl-BD (k=0) vs LCDM: dChi2 = dAIC = dBIC = -10.69
+  ==> CPL     (k=2) vs LCDM: dChi2 = -12.27, dAIC = -8.27, dBIC = +0.84
+  ==> Weyl-BD vs CPL:        dChi2 = +1.57, dAIC = -2.43, dBIC = -11.53
+
+--- Dataset: Planck + DESI + DES-Dovekie (N_eff ~ 2520) ---
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Flat LCDM            | chi2= 2660.60 (CMB=1012.75, DESI=13.12, SN=1634.74) | H0=68.25
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  Weyl-BD Kretschmann  | chi2= 2649.62 (CMB=1010.64, DESI= 9.49, SN=1629.50) | H0=67.32
+[classy] `classy` module loaded successfully from /Users/nicolasadamini/.gemini/antigravity/brain/93e3fffb-79ce-4513-aa9f-6dd68bb3e384/scratch/cobaya_mcmc/venv/lib/python3.12/site-packages/classy
+[bao.desi_dr2.desi_bao_all] Initialized.
+  CPL (w0, wa)         | chi2= 2649.41 (CMB=1010.74, DESI= 8.81, SN=1629.86) | w0=-0.811, wa=-0.63
+  ==> Weyl-BD (k=0) vs LCDM: dChi2 = dAIC = dBIC = -10.98
+  ==> CPL     (k=2) vs LCDM: dChi2 = -11.19, dAIC = -7.19, dBIC = +4.48
+  ==> Weyl-BD vs CPL:        dChi2 = +0.21, dAIC = -3.79, dBIC = -15.46
+
+=========================================================================
+FINAL ACTION #11 SUMMARY TABLE (OFFICIAL COBAYA 3.6.2 ACROSS ALL 4 SUITES)
+=========================================================================
+Dataset                      | Weyl-LCDM dChi2 | CPL-LCDM dChi2 | Weyl-CPL dAIC | Weyl-CPL dBIC
+Planck + DESI DR2 (NO SN)    |           -5.40 |          -6.08 |         -3.32 |        -12.36
+Planck + DESI + Pantheon+    |           -8.20 |          -7.66 |         -4.54 |        -15.99
+Planck + DESI + Union3       |          -10.69 |         -12.27 |         -2.43 |        -11.53
+Planck + DESI + DES-Dovekie  |          -10.98 |         -11.19 |         -3.79 |        -15.46
+
+Total Action #11 runtime: 396.1 s

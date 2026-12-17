@@ -1,0 +1,30 @@
+OFFICIAL COBAYA 3.6.2 + PATCHED CLASS v3.4.5 FULL BOLTZMANN MCMC SUMMARY
+Likelihoods: planck_2018_lowl.TT + lowl.EE + highl_plik.TTTEEE_lite_native
+             + lensing.native + bao.desi_dr2.desi_bao_all + sn.desdovekie
+Total effective data points N_eff = 2394 (ln N_eff = 7.781)
+
+=== Flat LCDM (k_DE=0) ===
+  Accepted rows: 3500 (post-30%-burn weight sum = 3493)
+  MAP chi2 = 2661.04 | Post-burn <chi2> = 2668.35
+  H0       = 68.3468 +/- 0.3210
+  sigma8   = 0.8071 +/- 0.0057
+
+=== Weyl-BD Kretschmann (k_DE=0) ===
+  Accepted rows: 3500 (post-30%-burn weight sum = 3551)
+  MAP chi2 = 2650.48 | Post-burn <chi2> = 2656.67
+  H0       = 67.4381 +/- 0.2719
+  sigma8   = 0.8046 +/- 0.0059
+
+=== CPL w0-wa (k_DE=2) ===
+  Accepted rows: 4000 (post-30%-burn weight sum = 3987)
+  MAP chi2 = 2649.86 | Post-burn <chi2> = 2658.19
+  H0       = 67.5629 +/- 0.5574
+  sigma8   = 0.8108 +/- 0.0090
+  w0_fld   = -0.8106 +/- 0.0583
+  wa_fld   = -0.7078 +/- 0.2297
+
+=== MODEL COMPARISON (vs Flat LCDM, N_eff = 2394, ln N = 7.781) ===
+  Weyl-BD vs LCDM: dChi2 = -10.56, dAIC = -10.56, dBIC = -10.56 (3.25 sigma)
+  CPL     vs LCDM: dChi2 = -11.18, dAIC = -7.18, dBIC = +4.38
+  Weyl-BD vs CPL : dChi2 = +0.62, dAIC = -3.38, dBIC = -14.94
+  Post-burn <chi2> Weyl-BD - CPL = -1.51

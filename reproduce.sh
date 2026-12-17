@@ -51,4 +51,21 @@ else
   "$ROOT/bin/multiprobe_boltzmann_weyl_bd" "$ROOT/cosmo_data"
 fi
 
-echo "=== ALL 10 BENCHMARKS COMPLETED SUCCESSFULLY ==="
+echo "=== [11/14] Pure-Poset 4D Causal-Set Gravity MC (Henson-Surya) ==="
+"$CC" -O3 "$ROOT/src/causal_set_4d_bd_mc.c" -lm -o "$ROOT/bin/causal_set_4d_bd_mc"
+"$ROOT/bin/causal_set_4d_bd_mc" | tee "$ROOT/results/15_causal_set_4d_bd_mc.txt"
+
+echo "=== [12/14] Pure-Poset 4D Schwarzschild PG Horizon Trapping (Test 9B-1) ==="
+"$CC" -O3 "$ROOT/src/test_9b1_horizon.c" -lm -o "$ROOT/bin/test_9b1_horizon"
+"$ROOT/bin/test_9b1_horizon" | tee "$ROOT/results/17_test_9b1_horizon.txt"
+
+echo "=== [13/14] Pure-Poset 4D PG Dou-Sorkin Area Law & Curved Geodesics ==="
+"$CC" -O3 "$ROOT/src/causal_set_bh_geodesics.c" -lm -o "$ROOT/bin/causal_set_bh_geodesics"
+"$ROOT/bin/causal_set_bh_geodesics" | tee "$ROOT/results/16_causal_set_bh_geodesics.txt"
+
+echo "=== [14/14] 4D Starobinsky-Weyl R+R^2 24-Replica Parallel Tempering (N=32..128) ==="
+"$CC" -O3 "$ROOT/src/action14_final_proof.c" -lm -o "$ROOT/bin/action14_final_proof"
+"$ROOT/bin/action14_final_proof" | tee "$ROOT/results/19_action14_4d_starobinsky_weyl_pt.txt"
+
+echo "=== ALL 14 STANDALONE BENCHMARKS COMPLETED SUCCESSFULLY ==="
+echo "(For CLASS v3.4.5 & Cobaya 3.6.2 full Boltzmann MCMC, run ./scripts/run_class_weyl_bd.sh and ./scripts/run_cobaya_batch.sh)"

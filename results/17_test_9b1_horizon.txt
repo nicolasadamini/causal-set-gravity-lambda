@@ -1,0 +1,17 @@
+FIXED TEST 9B-1: Pure-Poset 4D Schwarzschild Event Horizon Phase Transition
+  (r_s = 1.00, N = 24000 PG events, T_max = 9.0, l_P ~ 0.14)
+  Radial bin [r/r_s]     | Events | Escaped | P_escape
+  [0.35, 0.55)           |      5 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.55, 0.75)           |     11 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.75, 0.90)           |     19 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.90, 0.96)           |      8 |       0 |  0.0000 <-- INSIDE HORIZON
+  [0.96, 1.00)           |      2 |       0 |  0.0000 <-- INSIDE HORIZON
+  [1.00, 1.06)           |      6 |       0 |  0.0000     outside
+  [1.06, 1.15)           |     12 |       8 |  0.6667     outside
+  [1.15, 1.30)           |     28 |      28 |  1.0000     outside
+  [1.30, 1.50)           |     54 |      54 |  1.0000     outside
+  [1.50, 1.75)           |     87 |      87 |  1.0000     outside
+  [1.75, 2.00)           |    127 |     127 |  1.0000     outside
+  [2.00, 2.15)           |    104 |     104 |  1.0000     outside
+  INSIDE  r < 1.00*r_s:  0 / 46 escaped (trapping = 100.00%)
+  OUTSIDE r >= 1.15*r_s: 400 / 400 escaped (escape   = 100.00%)

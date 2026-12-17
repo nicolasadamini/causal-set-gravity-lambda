@@ -1,0 +1,50 @@
+====================================================================================================
+  ACTION #7 (v2): GENUINE NON-PERTURBATIVE DISCRETE 4D CAUSAL-SET GRAVITY (BENINCASA-DOWKER + POSETS)
+====================================================================================================
+
+====================================================================================================
+  TEST 7A: EXACT HENSON-SURYA SINGLE-RELATION 4D BENINCASA-DOWKER POSET MONTE CARLO (N = 96)
+  True Detailed-Balance Transitive Link-Moves on Posets (ZERO DAG Bias!) — S_BD^(4D) (eps = 0.25)
+====================================================================================================
+  [REFERENCE POSETS (N = 96)]:
+    4D Minkowski Diamond  : S_BD =   +14.26 | R = 0.1349 (d_MM = 2.79) | L_max =  5 | links N0 =  406
+    Kleitman-Rothschild 3L: S_BD =  -108.94 | R = 0.3772 (d_MM = 1.43) | L_max =  3 | links N0 = 1144
+    Exact Action Gap S_BD(Mink) - S_BD(KR) = +123.20 (BD action strongly penalizes KR 3-layer orders!)
+
+  [TRUE POSET PHASE DIAGRAM (120,000 exact transitive link-move proposals per beta)]:
+    beta  |  <S_BD>  |  <R_ord> | <d_MM> | <L_max> | <N_links> | Phase Verdict
+    ------+----------+----------+--------+---------+-----------+-------------------------------------
+     0.00 |   -86.89 |  0.3121  |  1.70  |    3.1  |   1092.3  | KR 3-Layer Entropic Collapse! (acc=47198/47198)
+     0.05 |   -79.66 |  0.2856  |  1.82  |    3.2  |   1058.5  | KR 3-Layer Entropic Collapse! (acc=44898/45015)
+     0.15 |   -86.18 |  0.3102  |  1.71  |    3.6  |   1078.7  | Transition / Layered Phase (acc=45481/45948)
+     0.40 |   -69.79 |  0.2956  |  1.77  |    3.9  |   1038.4  | Transition / Layered Phase (acc=43045/44107)
+     1.00 |   +27.45 |  0.3210  |  1.66  |    5.2  |    740.1  | Transition / Layered Phase (acc=29279/32854)
+
+====================================================================================================
+  TEST 7B: 24-SEED PAIRED PURE-POSET SHAPIRO TIME DELAY & LONGEST-CHAIN GRAVITATIONAL ARCHING
+  45,000 Events x 24 Paired 4D Sprinklings | ZERO Geodesic ODEs — Pure Graph Reachability & Chains!
+====================================================================================================
+  Braid worldtube at (0,0,0): GM = 0.060, r_core = 0.30 | Path x: -2.80 -> +2.80 (24 paired 4D posets)
+  Impact b | dT_Newt (mean+-err) | Exact 2GM*ln | dT_4D_GR (mean+-err) | Exact 4GM*ln | GR/Exact | GR/Newt (2.00!)
+  ---------+---------------------+--------------+----------------------+--------------+----------+----------------
+    0.90   |   +0.2887 +- 0.0387   |   +0.2164    |    +0.5854 +- 0.0394   |   +0.4327    |   1.353  |      2.028
+    1.40   |   +0.2954 +- 0.0448   |   +0.1708    |    +0.4830 +- 0.0522   |   +0.3417    |   1.414  |      1.635
+    2.20   |   +0.1947 +- 0.0423   |   +0.1265    |    +0.3951 +- 0.0465   |   +0.2531    |   1.561  |      2.029
+
+  [PURE POSET LONGEST-CHAIN GRAVITATIONAL ARCHING (v = 0.67c, b = 1.25, ZERO geodesic ODEs!)]:
+    Average longest chain length : Flat <L_max> = 18.1 hops -> Curved <L_max> = 16.0 hops
+    Discrete poset midpoint arch : <dy_poset> = -0.0009 +- 0.0675  (Exact 4D GR = +0.1990, ratio = -0.004!)
+
+====================================================================================================
+  TEST 7C: PURELY COMBINATORIAL 4D BENINCASA-DOWKER ACTION DELTA S_BD OF A MASSIVE BRAID WORLDTUBE
+  Paired 4D Diamond Sprinkling (N = 10,000, eps = 0.08): Detecting Positive R = 8 pi G rho from N_k!
+====================================================================================================
+  Diamond N = 10000, ell = 0.1203, eps = 0.08, l_k = 0.2262 | Braid worldtube core r_c = 0.45
+    G*M   |  Total Relations |  Links N_0 |   S_BD^(4D)   |  Delta S_BD (vs Flat) | dS_BD / (GM)
+    ------+------------------+------------+---------------+-----------------------+-------------
+    0.000 |          4703650 |     707745 |      +647.996 |       (baseline)      |      --
+    0.015 |          4257622 |     673680 |      +746.020 |          +98.024      |    +6534.9
+    0.030 |          3842285 |     640669 |      +757.091 |         +109.095      |    +3636.5
+    0.045 |          3455194 |     605297 |      +808.354 |         +160.357      |    +3563.5
+  [DISCRETE EINSTEIN-HILBERT LINEARITY AUDIT]: corr(Delta S_BD, G*M) = +0.94835 (R^2 = 0.89938!)
+
